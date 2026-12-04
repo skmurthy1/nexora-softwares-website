@@ -56,10 +56,15 @@ All pages are written as `.html` files (`/pricing.html`, `/services/<slug>.html`
 ## Build
 
 ```bash
-node scripts/build.mjs
+npm run build        # node scripts/build.mjs
+npm run check        # validate titles, descriptions, canonicals, sitemap, robots
+npm test             # node:test smoke tests over dist/
+npm run scan:secrets # scan tracked files for credentials
 ```
 
-This regenerates `dist/` from `src/`. Canonical URLs, Open Graph URLs, and `sitemap.xml` are derived from `site.domain` in `src/data/site.json`.
+CI runs the same four commands on every push (`.github/workflows/build.yml`).
+
+`build.mjs` regenerates `dist/` from `src/`. Canonical URLs, Open Graph URLs, and `sitemap.xml` are derived from `site.domain` in `src/data/site.json`.
 
 Two environment overrides are supported:
 
@@ -156,6 +161,10 @@ The VM already runs Coolify's Traefik on ports 80/443. The `web` service joins t
 5. DNS: apex `A` → VM public IP, `www` as `CNAME` → apex. Traefik requests the certificate on the first HTTPS hit after DNS resolves.
 
 For content-only updates, rebuild step 1, upload `dist/` into `/srv/fixsolar/dist` (replacing its contents), and nginx serves the new files immediately.
+
+`npm run deploy` does exactly that over SSH (dist swap + `docker compose restart web`). Add `-- --nginx` to also upload `oracle/nginx.conf` and restart. Override `DEPLOY_HOST`, `DEPLOY_KEY`, `DEPLOY_KNOWN_HOSTS` or `DEPLOY_DIR` via environment if the server moves.
+
+CSP violations are reported to `/csp-report`, which returns 204 and logs the payload to the container's stdout (`docker compose logs web`).
 
 Notes:
 - The DB port is not published; only the site and API are reachable through Traefik.

@@ -1,0 +1,13 @@
+{
+  "name": "nexora-softwares-website",
+  "private": true,
+  "type": "module",
+  "description": "Static marketing site for Nexora Softwares, built with scripts/build.mjs",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/check.mjs",
+    "test": "node --test tests/",
+    "scan:secrets": "node scripts/scan-secrets.mjs",
+    "deploy": "node scripts/deploy.mjs"
+  }
+}

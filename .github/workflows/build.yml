@@ -22,7 +22,13 @@ jobs:
         with:
           node-version: 24
       - name: Build site
-        run: node scripts/build.mjs
+        run: npm run build
+      - name: Content and SEO checks
+        run: npm run check
+      - name: Tests
+        run: npm test
+      - name: Secret scan
+        run: npm run scan:secrets
       - name: Smoke-check output
         run: |
           test -f dist/index.html
