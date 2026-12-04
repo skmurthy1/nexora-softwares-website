@@ -1,0 +1,19 @@
+{
+  "name": "Nexora Softwares",
+  "tagline": "You GET What You EXPECT.",
+  "description": "Nexora builds high-performing websites, CRM platforms, brands, and marketing systems for ambitious businesses.",
+  "phone": "8880522522",
+  "phoneHref": "+918880522522",
+  "whatsapp": "918880522522",
+  "email": "cs@nexorasoftwares.com",
+  "address": "1st Floor, KSM Complex, 399/1, K Channasandra Main Rd, Sakamma Muniyappa Layout, Horamavu Post, Kalkere, Bengaluru, Karnataka 560113",
+  "hours": "Mon - Sat, 9:30 AM - 7:00 PM",
+  "geo": { "lat": "13.037849380662601", "lng": "77.67117457333012" },
+  "mapEmbed": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3886.9657927444728!2d77.67117457333012!3d13.037849380662601!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bae1183c833a7af%3A0x9ea624ac0dbfcb84!2sNexora%20Softwares!5e0!3m2!1sen!2sin!4v1795160754230!5m2!1sen!2sin",
+  "domain": "https://nexorasoftwares.com",
+  "analytics": {
+    "enabled": true,
+    "googleTag": "GT-WVRZPM56",
+    "adsTag": "AW-17164815452"
+  }
+}

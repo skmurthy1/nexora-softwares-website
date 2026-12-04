@@ -1,0 +1,459 @@
+{
+  "templates": [
+    {
+      "name": "Signature Shop",
+      "slug": "aurelia",
+      "category": "E-Commerce Websites",
+      "categorySlug": "e-commerce",
+      "price": 1200,
+      "image": "templates/template-bd41e3f78529.jpg",
+      "tint": [
+        "#e8e4ff",
+        "#f6d6ff",
+        "#7459e8"
+      ]
+    },
+    {
+      "name": "Aureve",
+      "slug": "aureve",
+      "category": "E-Commerce Websites",
+      "categorySlug": "e-commerce",
+      "price": 14000,
+      "image": "templates/template-456c41727590.jpg",
+      "tint": [
+        "#fff4d6",
+        "#ffe0c2",
+        "#e08a2e"
+      ]
+    },
+    {
+      "name": "Pet N Paws",
+      "slug": "pet-n-paws",
+      "category": "PET SHOPS",
+      "categorySlug": "pet-shops",
+      "price": 15000,
+      "image": "templates/template-0d8bcdd82f3b.jpg",
+      "tint": [
+        "#d9f7ec",
+        "#cfe9ff",
+        "#2f9e7a"
+      ]
+    },
+    {
+      "name": "Real Estate Standard",
+      "slug": "villas-2",
+      "category": "REAL ESTATE AGENT",
+      "categorySlug": "real-estate-agent",
+      "price": 14000,
+      "image": "templates/template-6bda4ebe9247.jpg",
+      "tint": [
+        "#ffe1e6",
+        "#ffe9d1",
+        "#d94f6d"
+      ]
+    },
+    {
+      "name": "Event Plan Standard",
+      "slug": "event-plan-sinature",
+      "category": "EVENT ORGANISERS",
+      "categorySlug": "event-organisers",
+      "price": 13000,
+      "image": "templates/template-9eb934aa74d9.jpg",
+      "tint": [
+        "#e3f0ff",
+        "#e8e4ff",
+        "#3f6fd8"
+      ]
+    },
+    {
+      "name": "Interior Design Standard",
+      "slug": "interior-design-wolrd",
+      "category": "INTERIOR DESIGNERS",
+      "categorySlug": "interior-designers",
+      "price": null,
+      "image": "",
+      "tint": [
+        "#f6f1e6",
+        "#e6efe0",
+        "#8a7a3f"
+      ]
+    },
+    {
+      "name": "Astro Sinature",
+      "slug": "astro-sinature",
+      "category": "ASTROLOGERS",
+      "categorySlug": "astrologers",
+      "price": 12000,
+      "image": "templates/template-ecda5ca54a1b.jpg",
+      "tint": [
+        "#e8e4ff",
+        "#f6d6ff",
+        "#7459e8"
+      ]
+    },
+    {
+      "name": "Coaching Standard",
+      "slug": "coaching-signature",
+      "category": "COACHING",
+      "categorySlug": "coaching",
+      "price": 16000,
+      "image": "templates/template-99cef2a70489.jpg",
+      "tint": [
+        "#fff4d6",
+        "#ffe0c2",
+        "#e08a2e"
+      ]
+    },
+    {
+      "name": "Ac Service",
+      "slug": "ac-service",
+      "category": "AC SERVICE",
+      "categorySlug": "ac-service",
+      "price": null,
+      "image": "",
+      "tint": [
+        "#d9f7ec",
+        "#cfe9ff",
+        "#2f9e7a"
+      ]
+    },
+    {
+      "name": "Furniture Signature",
+      "slug": "furniture-signature",
+      "category": "FURNITURE SALES AND SERVICE",
+      "categorySlug": "furniture-sales-and-service",
+      "price": 1500,
+      "image": "templates/template-3ea42f31d036.jpg",
+      "tint": [
+        "#ffe1e6",
+        "#ffe9d1",
+        "#d94f6d"
+      ]
+    },
+    {
+      "name": "Photoshop",
+      "slug": "photoshop",
+      "category": "PHOTOGRAPHERS",
+      "categorySlug": "photographers",
+      "price": 12000,
+      "image": "templates/template-fd81e5102f87.jpg",
+      "tint": [
+        "#e3f0ff",
+        "#e8e4ff",
+        "#3f6fd8"
+      ]
+    },
+    {
+      "name": "Dentist",
+      "slug": "dentist",
+      "category": "DENTIST",
+      "categorySlug": "dentist",
+      "price": null,
+      "image": "",
+      "tint": [
+        "#f6f1e6",
+        "#e6efe0",
+        "#8a7a3f"
+      ]
+    },
+    {
+      "name": "Law Signature",
+      "slug": "law-signature",
+      "category": "LAWYERS",
+      "categorySlug": "lawyers",
+      "price": 13000,
+      "image": "templates/template-1f7c07157e89.jpg",
+      "tint": [
+        "#e8e4ff",
+        "#f6d6ff",
+        "#7459e8"
+      ]
+    },
+    {
+      "name": "Resturant",
+      "slug": "resturant",
+      "category": "RESTAURANTS",
+      "categorySlug": "restaurants",
+      "price": null,
+      "image": "",
+      "tint": [
+        "#fff4d6",
+        "#ffe0c2",
+        "#e08a2e"
+      ]
+    },
+    {
+      "name": "Kitchen Premium",
+      "slug": "kitchen-premium",
+      "category": "KITCHEN STORES",
+      "categorySlug": "kitchen-stores",
+      "price": 13000,
+      "image": "templates/template-cebe41fa9451.jpg",
+      "tint": [
+        "#d9f7ec",
+        "#cfe9ff",
+        "#2f9e7a"
+      ]
+    },
+    {
+      "name": "Hostel Signture",
+      "slug": "hostel-signture",
+      "category": "PG/HOSTELS",
+      "categorySlug": "pg-hostels",
+      "price": 5000,
+      "image": "templates/template-02774e9413af.jpg",
+      "tint": [
+        "#ffe1e6",
+        "#ffe9d1",
+        "#d94f6d"
+      ]
+    },
+    {
+      "name": "Bank Aura",
+      "slug": "bank-aura",
+      "category": "BANKS",
+      "categorySlug": "banks",
+      "price": 8000,
+      "image": "templates/template-3c7e929c455d.jpg",
+      "tint": [
+        "#e3f0ff",
+        "#e8e4ff",
+        "#3f6fd8"
+      ]
+    },
+    {
+      "name": "Web Design Signature",
+      "slug": "web-design-signature",
+      "category": "INTERNET WEBSITE DEVELOPERS",
+      "categorySlug": "internet-website-developers",
+      "price": 14000,
+      "image": "templates/template-9780223394b5.jpg",
+      "tint": [
+        "#f6f1e6",
+        "#e6efe0",
+        "#8a7a3f"
+      ]
+    },
+    {
+      "name": "Travelling Agent",
+      "slug": "travelling-agent",
+      "category": "TRAVEL AGENTS",
+      "categorySlug": "travel-agents",
+      "price": null,
+      "image": "",
+      "tint": [
+        "#e8e4ff",
+        "#f6d6ff",
+        "#7459e8"
+      ]
+    },
+    {
+      "name": "Coaching Pemium",
+      "slug": "coaching",
+      "category": "COACHING",
+      "categorySlug": "coaching",
+      "price": null,
+      "image": "",
+      "tint": [
+        "#fff4d6",
+        "#ffe0c2",
+        "#e08a2e"
+      ]
+    },
+    {
+      "name": "Car Hire Basic",
+      "slug": "car-hire-basic",
+      "category": "CAR HIRE",
+      "categorySlug": "car-hire",
+      "price": 4000,
+      "image": "templates/template-ced1703718cd.jpg",
+      "tint": [
+        "#d9f7ec",
+        "#cfe9ff",
+        "#2f9e7a"
+      ]
+    },
+    {
+      "name": "Cloth Shop Standard",
+      "slug": "cloth-shop-standard",
+      "category": "E-Commerce Websites",
+      "categorySlug": "e-commerce",
+      "price": 8000,
+      "image": "",
+      "tint": [
+        "#ffe1e6",
+        "#ffe9d1",
+        "#d94f6d"
+      ]
+    },
+    {
+      "name": "Packers N Movers Basic",
+      "slug": "packers-n-movers-basic",
+      "category": "PACKERS & MOVERS",
+      "categorySlug": "packers-movers",
+      "price": 5000,
+      "image": "templates/template-4cdedb00dc52.jpg",
+      "tint": [
+        "#e3f0ff",
+        "#e8e4ff",
+        "#3f6fd8"
+      ]
+    },
+    {
+      "name": "Ecommerce",
+      "slug": "ecommerce",
+      "category": "E-Commerce Websites",
+      "categorySlug": "e-commerce",
+      "price": null,
+      "image": "",
+      "tint": [
+        "#f6f1e6",
+        "#e6efe0",
+        "#8a7a3f"
+      ]
+    },
+    {
+      "name": "Real Estate Premium",
+      "slug": "real-estate-premium",
+      "category": "REAL ESTATE AGENT",
+      "categorySlug": "real-estate-agent",
+      "price": null,
+      "image": "",
+      "tint": [
+        "#e8e4ff",
+        "#f6d6ff",
+        "#7459e8"
+      ]
+    },
+    {
+      "name": "Real Estate Agents Basic",
+      "slug": "real-estate-agents-baic",
+      "category": "REAL ESTATE AGENT",
+      "categorySlug": "real-estate-agent",
+      "price": 1300,
+      "image": "templates/template-191febff5ef0.jpg",
+      "tint": [
+        "#fff4d6",
+        "#ffe0c2",
+        "#e08a2e"
+      ]
+    },
+    {
+      "name": "Premium Cars",
+      "slug": "premium-cars",
+      "category": "CAR HIRE",
+      "categorySlug": "car-hire",
+      "price": null,
+      "image": "",
+      "tint": [
+        "#d9f7ec",
+        "#cfe9ff",
+        "#2f9e7a"
+      ]
+    },
+    {
+      "name": "Event Plans Premium",
+      "slug": "enet-plsn-premium",
+      "category": "EVENT ORGANISERS",
+      "categorySlug": "event-organisers",
+      "price": 8000,
+      "image": "templates/template-5157bfbb334f.jpg",
+      "tint": [
+        "#ffe1e6",
+        "#ffe9d1",
+        "#d94f6d"
+      ]
+    },
+    {
+      "name": "Ac Servicep",
+      "slug": "ac-servicep",
+      "category": "AC SERVICE",
+      "categorySlug": "ac-service",
+      "price": null,
+      "image": "",
+      "tint": [
+        "#e3f0ff",
+        "#e8e4ff",
+        "#3f6fd8"
+      ]
+    },
+    {
+      "name": "Event Organise Basic",
+      "slug": "event-organise-basic",
+      "category": "EVENT ORGANISERS",
+      "categorySlug": "event-organisers",
+      "price": 12000,
+      "image": "",
+      "tint": [
+        "#f6f1e6",
+        "#e6efe0",
+        "#8a7a3f"
+      ]
+    },
+    {
+      "name": "Coaching Basic",
+      "slug": "coaching-basic",
+      "category": "COACHING",
+      "categorySlug": "coaching",
+      "price": 3500,
+      "image": "",
+      "tint": [
+        "#e8e4ff",
+        "#f6d6ff",
+        "#7459e8"
+      ]
+    },
+    {
+      "name": "Interior Design Premium",
+      "slug": "interior-design-premium",
+      "category": "INTERIOR DESIGNERS",
+      "categorySlug": "interior-designers",
+      "price": 8000,
+      "image": "",
+      "tint": [
+        "#fff4d6",
+        "#ffe0c2",
+        "#e08a2e"
+      ]
+    },
+    {
+      "name": "Standard Car Hire",
+      "slug": "standard-car-hire",
+      "category": "CAR HIRE",
+      "categorySlug": "car-hire",
+      "price": 9000,
+      "image": "",
+      "tint": [
+        "#d9f7ec",
+        "#cfe9ff",
+        "#2f9e7a"
+      ]
+    },
+    {
+      "name": "Interior Design Baisc",
+      "slug": "interior-design-baisc",
+      "category": "INTERIOR DESIGNERS",
+      "categorySlug": "interior-designers",
+      "price": 5000,
+      "image": "",
+      "tint": [
+        "#ffe1e6",
+        "#ffe9d1",
+        "#d94f6d"
+      ]
+    },
+    {
+      "name": "Packers N Movers Basic",
+      "slug": "packers-n-movers-basic-2",
+      "category": "PACKERS & MOVERS",
+      "categorySlug": "packers-movers",
+      "price": 8000,
+      "image": "templates/template-557112b64520.jpg",
+      "tint": [
+        "#e3f0ff",
+        "#e8e4ff",
+        "#3f6fd8"
+      ]
+    }
+  ]
+}

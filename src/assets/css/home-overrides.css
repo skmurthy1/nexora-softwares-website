@@ -1,0 +1,717 @@
+/* Homepage hero layout adjustments only. */
+body.page-home {
+  overflow-x: clip;
+}
+
+/* Keep homepage content visible if scroll observers are delayed during refresh. */
+.page-home .home-scroll-ready .container {
+  opacity: 1;
+  transform: none;
+}
+
+.reference-hero {
+  padding-top: 145px;
+}
+
+@media (min-width: 992px) {
+  .page-home .build-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.page-home .studio-section {
+  display: block;
+}
+
+.page-home .studio-header h2 {
+  font-size: clamp(2.4rem, 4vw, 3.8rem);
+}
+
+.page-home .studio-header h2 span {
+  background: linear-gradient(90deg, #3d49b5 0%, #6548bb 42%, #a34d9c 70%, #ed343d 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.page-home .studio-header > div:first-child {
+  text-align: center;
+}
+
+@media (min-width: 768px), (min-device-width: 768px) {
+  .page-home .studio-header {
+    display: block;
+    position: relative;
+  }
+
+  .page-home .studio-header > div:first-child {
+    width: 100%;
+  }
+
+  .page-home .studio-header > .soft-button {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+  }
+
+  .page-home .work-section .studio-header > .project-button {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+  }
+}
+
+.page-home .studio-card:first-child h3::after {
+  content: '↗';
+  color: #68738c;
+  font-size: 12px;
+  margin-left: 4px;
+  vertical-align: 2px;
+}
+
+.page-home .steps-column .step-card:nth-child(1) h3::after,
+.page-home .steps-column .step-card:nth-child(2) h3::after {
+  display: block;
+  color: #627299;
+  font: 400 12px/1.45 'DM Sans';
+  margin-top: 5px;
+  max-width: 280px;
+}
+
+.page-home .steps-column .step-card:nth-child(1) h3::after {
+  content: 'Share your idea in plain words. We’ll understand your goals and must-have features.';
+}
+
+.page-home .steps-column .step-card:nth-child(2) h3::after {
+  content: 'We turn your idea into a clear design and build it with regular progress updates.';
+}
+
+/* Homepage typography scale. */
+.page-home .site-nav .nav-link,
+.page-home .nav-cta {
+  font-size: 13px;
+}
+
+.page-about .site-nav .nav-link,
+.page-about .nav-cta {
+  font-size: 13px;
+}
+
+.page-home .reference-hero h1 {
+  font-size: clamp(2.35rem, 4.3vw, 4.3rem) !important;
+}
+
+.page-about .about-reference-hero h1 {
+  font-size: clamp(2.35rem, 4.3vw, 4.3rem) !important;
+}
+
+.page-about .about-story {
+  padding: 65px 0;
+}
+
+.page-about .about-mission {
+  padding: 60px 0;
+}
+
+.page-about .about-values {
+  padding: 60px 0 55px;
+}
+
+.page-about .published-section {
+  padding-top: 60px;
+  padding-bottom: 60px;
+}
+
+.page-about .reference-bottom {
+  padding: 60px 0;
+}
+
+.page-about .bottom-card {
+  background: radial-gradient(ellipse at 50% 100%, #1f3d92 0%, #080d38 70%) !important;
+  padding: 25px 24px !important;
+}
+
+@media (min-width: 768px) {
+  .page-about .bottom-card {
+    width: 100%;
+    max-width: 850px;
+    min-height: 250px;
+    box-sizing: border-box;
+  }
+}
+
+.page-about .about-story {
+  padding: 35px 0;
+}
+
+.page-about .about-mission {
+  padding: 40px 0;
+}
+
+.page-about .about-values {
+  padding: 40px 0 35px;
+}
+
+.page-about .about-reference-hero + .about-story + .about-mission + .about-values + .published-section {
+  padding-top: 40px !important;
+}
+
+.page-home .reference-intro,
+.page-home .how-heading p,
+.page-home .feature-heading p,
+.page-home .studio-header p,
+.page-home .work-section .studio-header p {
+  font-size: 16px;
+}
+
+.page-home .how-heading h2,
+.page-home .feature-heading h2,
+.page-home .build-showcase-heading h2,
+.page-home .work-section h2,
+.page-home .testimonial-section h2 {
+  font-size: clamp(2.2rem, 3.8vw, 3.8rem);
+}
+
+.page-home .how-heading {
+  text-align: left;
+  max-width: 910px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.page-home .build-showcase-heading {
+  text-align: left;
+  max-width: 1105px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.page-home .build-showcase-heading h2,
+.page-home .build-showcase-heading p {
+  margin-left: 0;
+  margin-right: 0;
+  padding-left: 0;
+  text-indent: 0;
+}
+
+.page-home .build-showcase-heading h2 {
+  transform: translateX(0);
+}
+
+.page-home .studio-section .studio-header > div:first-child {
+  text-align: left;
+}
+
+.page-home .studio-section .studio-header h2,
+.page-home .studio-section .studio-header p {
+  margin-left: 0;
+  margin-right: 0;
+  padding-left: 0;
+  text-indent: 0;
+}
+
+.page-home .studio-section .studio-header h2 {
+  transform: none;
+  white-space: nowrap;
+}
+
+.page-home .studio-section .studio-header h2 br {
+  display: none;
+}
+
+.page-home .work-section .studio-header h2 {
+  transform: none;
+}
+
+.page-home .how-heading h2,
+.page-home .how-heading p {
+  width: 100%;
+  margin-left: 0;
+  margin-right: 0;
+}
+
+@media (min-width: 768px) {
+  .page-home .how-heading h2 {
+    text-indent: -20px;
+  }
+}
+
+@media (max-width: 767px) {
+  .page-home .work-section .studio-header h2 {
+    transform: none;
+  }
+}
+
+.page-home .studio-header h2 {
+  font-size: clamp(2.2rem, 3.6vw, 3.4rem);
+}
+
+.page-home .step-card h3,
+.page-home .studio-card h3,
+.page-home .work-card h3,
+.page-home .published-card h3 {
+  font-size: 15px;
+}
+
+.page-home .step-card p,
+.page-home .published-card p,
+.page-home .work-card p,
+.page-home .testimonial-card p,
+.page-home .studio-card p,
+.page-home .build-card p {
+  font-size: 12px;
+}
+
+.page-home .build-card h3 {
+  font-size: 21px;
+}
+
+.page-home .work-section .work-visual h3 {
+  color: #fff;
+  font-size: 18px !important;
+}
+
+.page-home .build-label,
+.page-home .reference-badge,
+.page-home .eyebrow,
+.page-home .work-tags span,
+.page-home .card-note,
+.page-home .published-card em {
+  font-size: 11px;
+}
+
+.page-home .feature-row span,
+.page-home .ticker-label,
+.page-home .ticker-track,
+.page-home .trust-points,
+.page-home .review-copy,
+.page-home .published-card small,
+.page-home .person small {
+  font-size: 11px;
+}
+
+.page-home .project-button,
+.page-home .outline-button,
+.page-home .soft-button,
+.page-home .build-websites > a {
+  font-size: 12px;
+}
+
+@media (min-width: 768px) {
+  .page-home .how-section {
+    padding: 70px 0 75px;
+  }
+
+  .page-home .included-features,
+  .page-home .published-section {
+    padding: 70px 0 65px;
+  }
+
+  .page-home .build-showcase {
+    padding: 20px 0 70px;
+  }
+
+  .page-home .dashboard-showcase {
+    padding-bottom: 0;
+  }
+
+  .page-home .studio-section {
+    padding: 20px 0 65px;
+  }
+
+  .page-home .metrics-section {
+    padding-bottom: 20px;
+  }
+
+  .page-home .work-section {
+    padding: 60px 0 70px;
+  }
+
+  .page-home .testimonial-section {
+    padding: 50px 0 75px;
+  }
+
+  .page-home .reference-bottom {
+    padding: 60px 0;
+  }
+}
+
+@media (max-width: 767px) and (pointer: fine) {
+  .page-home .dashboard-showcase > .dashboard-mobile-reference-image {
+    display: none !important;
+  }
+
+  .page-home .dashboard-showcase > .dashboard-reference-image {
+    display: block !important;
+    width: 100% !important;
+    max-width: 1035px !important;
+    height: auto !important;
+    margin: 0 auto !important;
+  }
+}
+
+@media (min-width: 768px), (min-width: 1px) and (pointer: fine) {
+  .page-home .dashboard-showcase > .dashboard-reference-image {
+    max-width: 900px !important;
+  }
+}
+
+
+.reference-hero h1 {
+  font-size: clamp(2.6rem, 4.8vw, 4.8rem);
+}
+
+.site-nav .nav-link {
+  font-size: 14px;
+}
+
+.page-home .prompt-line textarea {
+  width: 100%;
+  border: 0;
+  outline: 0;
+  padding: 0;
+  background: transparent;
+  resize: none;
+  overflow: hidden;
+  font: inherit;
+  color: #2e3b62;
+  line-height: 1.4;
+}
+
+.page-home .prompt-line textarea::placeholder {
+  color: #8b98b2;
+}
+
+.page-home .build-showcase .build-crm {
+  background: #11164e;
+  border-color: #11164e;
+  color: #fff;
+}
+
+.page-home .build-showcase .build-crm h3,
+.page-home .build-showcase .build-crm p {
+  color: #fff;
+}
+
+.page-home .dashboard-mobile-reference-image {
+  display: none;
+}
+
+@media (min-width: 992px) {
+  .page-home .reference-bottom .bottom-card,
+  .page-about .reference-bottom .bottom-card {
+    max-width: 850px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+/* Homepage published-product badge */
+.published-section .reference-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 13px;
+  border: 1px solid #d8e1ee;
+  border-radius: 999px;
+  background: #fff;
+  color: #243c78;
+  font-size: 12px;
+  line-height: 1;
+  box-shadow: none;
+}
+
+.published-section .reference-badge .badge-dot {
+  display: inline-block !important;
+  width: 7px;
+  height: 7px;
+  flex: 0 0 7px;
+  background: #ef3c43 !important;
+  border-radius: 50%;
+  position: static;
+}
+
+.published-section .reference-badge .badge-dot:after {
+  display: none;
+}
+
+.published-section .reference-badge::before {
+  content: '';
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  flex: 0 0 7px;
+  border-radius: 50%;
+  background: #ef3c43 !important;
+}
+
+.published-section .reference-badge .badge-dot {
+  display: none !important;
+}
+
+/* Use the same subsection badge treatment throughout the homepage. */
+.page-home .eyebrow,
+.page-home .reference-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 13px;
+  border: 1px solid #d8e1ee;
+  border-radius: 999px;
+  background: #fff;
+  color: #243c78;
+  font-size: 12px;
+  line-height: 1;
+  letter-spacing: .02em;
+  box-shadow: none;
+}
+
+.page-home .eyebrow::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  flex: 0 0 7px;
+  border-radius: 50%;
+  background: #ef3c43;
+}
+
+.page-home .reference-badge .badge-dot {
+  width: 7px;
+  height: 7px;
+  background: #ef3c43;
+}
+
+.page-home .reference-badge .badge-dot:after {
+  display: none;
+}
+
+
+.status-progress span {
+  width: 0;
+  transition: width 1.2s ease-out;
+}
+
+.how-section.home-scroll-visible .status-progress span {
+  width: 67%;
+}
+
+@media (max-width: 767px) {
+  .page-home .how-section,
+  .page-home .included-features,
+  .page-home .published-section,
+  .page-home .studio-section {
+    padding-top: 45px;
+    padding-bottom: 45px;
+  }
+
+  .page-home .build-showcase,
+  .page-home .work-section {
+    padding-top: 45px;
+    padding-bottom: 45px;
+  }
+
+  .page-home .testimonial-section {
+    padding-top: 35px;
+    padding-bottom: 45px;
+  }
+
+  .page-home .reference-bottom {
+    padding-top: 45px;
+    padding-bottom: 45px;
+  }
+
+  .page-home .bottom-actions {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .page-home .bottom-actions a {
+    width: auto;
+  }
+
+  .page-home .dashboard-showcase {
+    width: 100%;
+    overflow: hidden;
+  }
+
+  .page-home .dashboard-showcase > .dashboard-mobile-reference-image {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+  }
+
+  .reference-hero {
+    padding-top: 165px !important;
+  }
+
+  .reference-hero h1 {
+    font-size: clamp(2.5rem, 10vw, 3.8rem);
+  }
+}
+
+@media (max-width: 767px) {
+  .page-home .reference-hero .project-button {
+    width: max-content;
+    align-self: center;
+  }
+
+  .page-home .mobile-home-services,
+  .page-home .reference-intro {
+    display: none;
+  }
+
+  .page-home .prompt-line textarea {
+    min-height: 42px;
+  }
+
+  .page-home .service-detail.visible {
+    display: none;
+  }
+
+  .page-home .dashboard-showcase > .dashboard-proof-image {
+    display: none;
+  }
+
+  .page-home .dashboard-showcase > .dashboard-proof {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    width: calc(100% - 40px);
+    margin: 28px auto 0;
+  }
+
+  .page-home .dashboard-showcase {
+    padding: 0;
+  }
+
+  .page-home .dashboard-mobile-reference-image {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .page-home .dashboard-showcase > .dashboard-reference-image {
+    display: none;
+  }
+
+  .page-home .dashboard-showcase > .dashboard-shell {
+    display: none;
+  }
+
+  .page-home .dashboard-showcase > .dashboard-proof-image {
+    display: none;
+  }
+
+  .page-home .dashboard-showcase > .dashboard-proof {
+    display: grid;
+  }
+
+  .page-home .build-websites {
+    height: auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .page-home .build-websites > a {
+    position: relative;
+    left: auto;
+    bottom: auto;
+    order: 4;
+    margin-top: 20px;
+  }
+
+  .page-home .build-websites .mini-browser {
+    position: relative;
+    right: auto;
+    bottom: auto;
+    order: 5;
+    width: 100%;
+    height: 145px;
+    margin-top: 20px;
+  }
+
+  .page-about .newsletter {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .page-about .newsletter form {
+    flex-direction: row;
+    flex: 1;
+  }
+
+  .page-about .newsletter input {
+    width: auto;
+    flex: 1;
+  }
+
+  .page-about .newsletter button {
+    width: auto;
+    white-space: nowrap;
+  }
+
+}
+
+@media (max-width: 767px) {
+  .page-home .dashboard-showcase > .dashboard-reference-image {
+    display: none !important;
+  }
+
+  .page-home .dashboard-showcase > .dashboard-mobile-reference-image {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0;
+  }
+}
+
+@media (min-width: 768px) {
+  .page-home .dashboard-showcase > .dashboard-reference-image {
+    display: block !important;
+    width: 100% !important;
+    max-width: 1099px !important;
+    height: auto !important;
+    margin: 0 auto !important;
+  }
+
+  .page-home .dashboard-showcase > .dashboard-mobile-reference-image {
+    display: none !important;
+  }
+}
+
+@media (max-width: 767px) {
+  .page-home .studio-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .page-home .work-section .studio-header {
+    position: static;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 8px !important;
+  }
+
+  .page-home .work-section .studio-header > .project-button {
+    position: relative !important;
+    right: auto !important;
+    bottom: auto !important;
+    align-self: flex-end !important;
+    width: max-content !important;
+    margin-top: 0 !important;
+    margin-left: auto !important;
+  }
+
+  .page-home .work-section .work-grid {
+    margin-top: 24px;
+  }
+}
+
+@media (max-width: 767px) {
+  .page-about .values-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+

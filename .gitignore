@@ -1,0 +1,12 @@
+dist/
+node_modules/
+db/*.db
+db/*.db-*
+.env
+.env.*
+*.pem
+env.secrets
+*.log
+.Nexora Softwares.qoder.site
+.DS_Store
+Thumbs.db

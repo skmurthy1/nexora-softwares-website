@@ -1,0 +1,36 @@
+/* Shared grid for public banners and the homepage sections before the footer. */
+body.page-home > section:not(.reference-hero),
+body.page-home > main > section:not(.reference-hero),
+body > .reference-hero,
+body > .inner-hero,
+body > .about-reference-hero,
+body > .services-hero,
+body > .pricing-hero,
+body > .work-reference-hero,
+body > .contact-reference .contact-hero,
+body > .website-hero,
+body > .all-categories-page .all-categories-hero,
+body > .category-detail-page .category-detail-hero,
+body > main > .reference-hero,
+body > main > .inner-hero,
+body > main > .about-reference-hero,
+body > main > .services-hero,
+body > main > .pricing-hero,
+.pricing-reference > .pricing-hero,
+body > main > .work-reference-hero,
+body > main > .contact-reference .contact-hero,
+body > main > .website-hero,
+body > main > .all-categories-hero,
+body > main > .category-detail-hero {
+  background-image:
+    linear-gradient(rgba(103,120,184,.08) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(103,120,184,.08) 1px,transparent 1px),
+    radial-gradient(circle at 8% 52%,rgba(255,239,169,.28),transparent 28%),
+    radial-gradient(circle at 94% 46%,rgba(255,196,220,.24),transparent 32%),
+    linear-gradient(180deg,rgba(213,217,245,.34),rgba(255,255,255,0) 24%,rgba(255,255,255,0) 76%,rgba(239,218,247,.24)) !important;
+  background-size:32px 32px,32px 32px,auto,auto,auto !important;
+}
+
+body {
+  background-color:#fff;
+}

@@ -1,0 +1,362 @@
+/* Shared reduced typography scale for public pages. */
+.site-nav .nav-link,
+.nav-cta {
+  font-size: 13px;
+}
+
+.reference-hero h1,
+.inner-hero h1,
+.about-reference-hero h1,
+.services-hero h1,
+.pricing-hero h1,
+.contact-hero h1,
+.website-hero h1 {
+  font-size: clamp(2.35rem, 4.3vw, 4.3rem) !important;
+}
+
+.how-heading h2,
+.feature-heading h2,
+.build-showcase-heading h2,
+.studio-header h2,
+.work-section h2,
+.testimonial-section h2,
+.about-story h2,
+.about-section-heading h2,
+.categories-testimonials-heading h2,
+.website-faq-heading h2,
+.faq-heading h2,
+.service-pricing-heading h2 {
+  font-size: clamp(2.2rem, 3.8vw, 3.8rem);
+}
+
+.studio-header h2 {
+  font-size: clamp(2.2rem, 3.6vw, 3.4rem);
+}
+
+.reference-intro,
+.how-heading p,
+.feature-heading p,
+.studio-header p,
+.work-section .studio-header p,
+.about-reference-hero p,
+.about-story-copy p,
+.services-hero-copy p,
+.pricing-hero p,
+.contact-hero p,
+.website-hero p,
+.website-faq-heading p,
+.faq-heading p {
+  font-size: 16px;
+}
+
+.step-card h3,
+.studio-card h3,
+.work-card h3,
+.published-card h3,
+.service-offer-card h3,
+.website-plan h3,
+.mission-card h3,
+.values-grid h3 {
+  font-size: 15px;
+}
+
+.step-card p,
+.published-card p,
+.work-card p,
+.testimonial-card p,
+.studio-card p,
+.build-card p,
+.service-offer-description,
+.mission-card p,
+.values-grid p {
+  font-size: 12px;
+}
+
+.build-card h3 {
+  font-size: 21px;
+}
+
+@media (min-width: 768px) {
+  .page-categories .services-catalog.section-padding,
+  .page-categories .categories-testimonials.section-padding,
+  .page-categories .services-cta.section-padding,
+  .page-pricing .service-pricing,
+  .page-pricing .complete-plan,
+  .page-pricing .pricing-faq,
+  .page-pricing .pricing-cta,
+  .page-contact .contact-work,
+  .page-contact .contact-map,
+  .page-website .website-included,
+  .page-website .website-plans,
+  .page-website .website-explore,
+  .page-website .website-faq,
+  .page-website .website-cta {
+    padding-top: 60px;
+    padding-bottom: 60px;
+  }
+}
+
+.page-home .bottom-card,
+.page-about .bottom-card,
+.page-categories .services-cta-box,
+.page-pricing .pricing-cta-card,
+.page-website .website-cta .container > div {
+  padding: 40px 24px !important;
+}
+
+.page-home .bottom-card {
+  padding-top: 25px !important;
+}
+
+.bottom-card,
+.services-cta-box,
+.pricing-cta-card,
+.website-cta .container > div {
+  padding: 25px 24px !important;
+}
+
+.page-home .reference-bottom {
+  padding-top: 20px !important;
+}
+
+.page-home .bottom-card {
+  background: radial-gradient(ellipse at 50% 100%, #1f3d92 0%, #080d38 70%) !important;
+}
+
+.page-categories .services-cta-box,
+.page-pricing .pricing-cta-card,
+.page-website .website-cta .container > div {
+  background: radial-gradient(ellipse at 50% 100%, #1f3d92 0%, #080d38 70%) !important;
+}
+
+@media (min-width: 768px) {
+  .bottom-card,
+  .services-cta-box,
+  .pricing-cta-card,
+  .website-cta .container > div {
+    width: 100%;
+    max-width: 850px;
+    min-height: 250px;
+    box-sizing: border-box;
+  }
+}
+
+.build-label,
+.reference-badge,
+.eyebrow,
+.work-tags span,
+.card-note,
+.published-card em,
+.pricing-badge,
+.contact-badge,
+.website-badge,
+.pricing-breadcrumb,
+.contact-breadcrumb,
+.website-breadcrumb {
+  font-size: 11px;
+}
+
+.services-breadcrumb,
+.category-detail-breadcrumb,
+.about-breadcrumb,
+.work-reference-breadcrumb,
+.pricing-breadcrumb,
+.contact-breadcrumb,
+.website-breadcrumb {
+  display: none !important;
+}
+
+/* Keep the non-homepage banner sections compact and consistent. */
+.about-reference-hero,
+.work-reference-hero,
+.services-hero,
+.pricing-hero,
+.contact-hero,
+.website-hero {
+  box-sizing: border-box;
+  height: 340px !important;
+  min-height: 340px !important;
+  padding-top: 32px !important;
+  padding-bottom: 32px !important;
+  display: flex;
+  align-items: center;
+}
+
+.about-reference-hero > .container,
+.work-reference-hero > .container,
+.services-hero > .container,
+.pricing-hero > .container,
+.contact-hero > .container,
+.website-hero > .container {
+  width: 100%;
+}
+
+.about-reference-hero .about-badge,
+.work-reference-hero .work-reference-badge,
+.services-hero .eyebrow,
+.pricing-hero .pricing-badge,
+.contact-hero .contact-badge,
+.website-hero .website-badge,
+.category-detail-copy .category-detail-eyebrow {
+  margin-bottom: 0 !important;
+}
+
+.about-reference-hero h1,
+.work-reference-hero h1,
+.services-hero h1,
+.pricing-hero h1,
+.contact-hero h1,
+.website-hero h1,
+.category-detail-copy h1 {
+  margin-top: 6px !important;
+}
+
+@media (max-width: 767px) {
+  .about-reference-hero,
+  .work-reference-hero,
+  .services-hero,
+  .pricing-hero,
+  .contact-hero,
+  .website-hero {
+    height: 300px !important;
+    min-height: 300px !important;
+    padding-top: 28px !important;
+    padding-bottom: 28px !important;
+  }
+}
+
+.project-button,
+.outline-button,
+.soft-button,
+.build-websites > a,
+.website-actions a {
+  font-size: 12px;
+}
+
+.feature-row span,
+.ticker-label,
+.ticker-track,
+.trust-points,
+.review-copy,
+.published-card small,
+.person small {
+  font-size: 11px;
+}
+
+/* Project-flow pages. */
+.login-options-page .login-options-card h1 {
+  font-size: 21px;
+}
+
+.project-login-page .project-login-card h1,
+.preview-page .preview-heading h1,
+.service-selection-page .service-card-wrap h1,
+.package-selection-page .package-card h1,
+.requirements-page .requirements-card h1 {
+  font-size: 27px;
+}
+
+.email-login-page .email-login-card h1 {
+  font-size: 22px;
+}
+
+.project-login-page .project-login-card p,
+.project-login-page .project-login-card li,
+.service-selection-page .service-intro,
+.package-selection-page .package-card > p,
+.requirements-page .requirements-intro,
+.preview-page .preview-heading p,
+.preview-page .review-note,
+.preview-page .requirements-summary p,
+.preview-page .details-box p,
+.preview-page .progress-step,
+.email-login-page .email-login-card label,
+.email-login-page .email-login-card input,
+.service-selection-page .service-choice strong,
+.service-selection-page .service-choice small,
+.requirements-page .requirements-card label,
+.requirements-page fieldset legend,
+.requirements-page .requirements-card input,
+.requirements-page .requirements-card textarea {
+  font-size: 13px;
+}
+
+.package-selection-page .package-option h2 {
+  font-size: 13px;
+}
+
+.package-selection-page .package-option strong {
+  font-size: 26px;
+}
+
+.package-selection-page .package-option small,
+.preview-page .price-box small,
+.preview-page .price-box span,
+.preview-page .progress-step small {
+  font-size: 11px;
+}
+
+.login-options-page .login-option,
+.project-login-page .project-login-button,
+.email-login-page .email-login-card button,
+.service-selection-page .service-steps,
+.service-selection-page .service-actions,
+.service-selection-page .service-continue,
+.package-selection-page .package-steps,
+.package-selection-page .package-actions a,
+.requirements-page .requirements-steps,
+.requirements-page .requirements-actions,
+.requirements-page .requirements-actions button,
+.preview-page .whatsapp-button,
+.account-page button,
+.account-page a {
+  font-size: 13px;
+}
+
+.preview-page .preview-box h2,
+.preview-page .progress-box h2,
+.account-page h2,
+.account-page h3 {
+  font-size: 18px;
+}
+
+.account-page h1 {
+  font-size: 27px;
+}
+
+@media (max-width: 767px) {
+  .reference-hero h1,
+  .inner-hero h1,
+  .about-reference-hero h1,
+  .services-hero h1,
+  .pricing-hero h1,
+  .contact-hero h1,
+  .website-hero h1 {
+    font-size: clamp(2.25rem, 9vw, 3.4rem) !important;
+  }
+
+  .bottom-actions,
+  .pricing-cta-card > div {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .bottom-actions a,
+  .pricing-cta-card > div a {
+    width: auto !important;
+    margin: 0 !important;
+    white-space: nowrap;
+  }
+
+  .services-cta-box .btn,
+  .website-cta a {
+    display: inline-flex !important;
+    width: auto !important;
+    margin: 4px !important;
+    white-space: nowrap;
+  }
+
+}

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 571 446" role="img" aria-labelledby="title desc">
+  <title id="title">Nexora project progress</title>
+  <desc id="desc">Three project tasks are complete, device testing is in progress, and launch is next.</desc>
+  <style>
+    text{font-family:Arial,Helvetica,sans-serif}
+  </style>
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#e9eef7" stroke-width="1"/></pattern>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="125%"><feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#263967" flood-opacity=".13"/></filter>
+  </defs>
+  <rect width="571" height="446" fill="#f8fbff"/>
+  <rect width="571" height="446" fill="url(#grid)"/>
+  <g filter="url(#shadow)">
+    <path d="M103 42h369a17 17 0 0 1 17 17v37a17 17 0 0 1-17 17H103a17 17 0 0 1-17-17V59a17 17 0 0 1 17-17z" fill="#3343a4"/>
+    <path d="M103 113v14l18-14" fill="#3343a4"/>
+    <text x="104" y="72" fill="#fff" font-size="16">Build an e-commerce website for my boutique with</text>
+    <text x="104" y="94" fill="#fff" font-size="16">UPI payments and WhatsApp order alerts.</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="60" y="113" width="457" height="279" rx="16" fill="#fff" stroke="#d8e2ef"/>
+    <circle cx="87" cy="142" r="4.5" fill="#67bc79"/>
+    <text x="102" y="148" fill="#318850" font-weight="700" font-size="11" letter-spacing="1.3">NEXORA TEAM IS ON IT</text>
+    <g><circle cx="93" cy="192" r="10" fill="#43a75b"/><text x="87" y="196" fill="#fff" font-size="12" font-weight="700">✓</text><text x="115" y="193" fill="#1d3978" font-size="15">Understanding your business</text></g>
+    <g><circle cx="93" cy="229" r="10" fill="#43a75b"/><text x="87" y="233" fill="#fff" font-size="12" font-weight="700">✓</text><text x="115" y="230" fill="#1d3978" font-size="15">Designing pages &amp; brand</text></g>
+    <g><circle cx="93" cy="266" r="10" fill="#43a75b"/><text x="87" y="270" fill="#fff" font-size="12" font-weight="700">✓</text><text x="115" y="267" fill="#1d3978" font-size="15">Building database &amp; backend</text></g>
+    <circle cx="93" cy="296" r="9" fill="none" stroke="#c9d2e1" stroke-width="2"/>
+    <circle cx="93" cy="296" r="9" fill="none" stroke="#3343a4" stroke-width="2" stroke-dasharray="17 42" stroke-linecap="round"><animateTransform attributeName="transform" attributeType="XML" type="rotate" from="0 93 296" to="360 93 296" dur="1s" repeatCount="indefinite"/></circle>
+    <text x="115" y="304" fill="#1d3978" font-size="15">Testing on all devices</text>
+    <circle cx="93" cy="331" r="9" fill="none" stroke="#c9d2e1" stroke-width="2"/>
+    <text x="115" y="339" fill="#1d3978" font-size="15">Launching on your domain</text>
+    <rect x="83" y="363" width="411" height="7" rx="3.5" fill="#e4ebf5"/>
+    <rect x="83" y="363" width="275" height="7" rx="3.5" fill="#28a794"/>
+  </g>
+</svg>

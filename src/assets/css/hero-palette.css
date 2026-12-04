@@ -1,0 +1,74 @@
+/* Shared hero headline palette. */
+h1,
+h2 {
+  color: #080f35;
+}
+
+h1 span,
+h1 em,
+h2 span,
+h2 em {
+  background: linear-gradient(90deg, #3d49b5 0%, #6548bb 42%, #a34d9c 70%, #ed343d 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.cta-box h2,
+.bottom-card h2,
+.services-cta-box h2,
+.pricing-cta-card h2,
+.website-cta h2 {
+  color: #fff;
+}
+
+.reference-hero h1,
+.inner-hero h1,
+.about-reference-hero h1,
+.services-hero h1,
+.pricing-hero h1,
+.contact-hero h1,
+.website-hero h1 {
+  color: #080f35;
+}
+
+.reference-hero h1 span,
+.inner-hero h1 span,
+.inner-hero h1 em,
+.about-reference-hero h1 span,
+.services-hero h1 span,
+.services-hero h1 em,
+.pricing-hero h1 span,
+.pricing-hero h1 em,
+.contact-hero h1 span,
+.contact-hero h1 em,
+.website-hero h1 span,
+.website-hero h1 em {
+  background: linear-gradient(90deg, #3d49b5 0%, #6548bb 42%, #a34d9c 70%, #ed343d 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Match the homepage hero headline scale across pages. */
+.reference-hero h1,
+.inner-hero h1,
+.about-reference-hero h1,
+.services-hero h1,
+.pricing-hero h1,
+.contact-hero h1,
+.website-hero h1 {
+  font-size: clamp(2.35rem, 4.3vw, 4.3rem) !important;
+}
+
+@media (max-width: 767px) {
+  .reference-hero h1,
+  .inner-hero h1,
+  .about-reference-hero h1,
+  .services-hero h1,
+  .pricing-hero h1,
+  .contact-hero h1,
+  .website-hero h1 {
+    font-size: clamp(2.5rem, 10vw, 3.8rem) !important;
+  }
+}

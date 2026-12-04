@@ -1,0 +1,25 @@
+[Unit]
+Description=Fixsolar lead API
+After=network.target
+
+[Service]
+Type=simple
+User=deploy
+Group=deploy
+WorkingDirectory=/srv/fixsolar/current/server
+Environment=PORT=3310
+Environment=HOST=127.0.0.1
+Environment=DATA_DIR=/srv/fixsolar/data
+Environment=SITE_HOSTS=fixsolar.site,www.fixsolar.site
+EnvironmentFile=-/srv/fixsolar/env.secrets
+ExecStart=/usr/bin/node /srv/fixsolar/current/server/lead-api.mjs
+Restart=always
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/srv/fixsolar/data
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target

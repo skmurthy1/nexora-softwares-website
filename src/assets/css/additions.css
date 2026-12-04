@@ -1,0 +1,114 @@
+/* Nexora additions: generated pages and components that reuse the live design tokens. */
+
+/* ---------- Shared ---------- */
+.nexora-hp-field { position: absolute !important; left: -9999px !important; width: 1px; height: 1px; overflow: hidden; opacity: 0; }
+.nexora-form-note { margin-top: 12px; color: var(--muted); font-size: 12px; line-height: 1.5; }
+.nexora-form-error { margin-top: 12px; padding: 10px 14px; border-radius: 12px; background: #fdecec; color: #a3252b; font-size: 13px; }
+.nexora-form-success { padding: 28px 24px; border: 1px solid var(--line); border-radius: 20px; background: #fff; }
+.nexora-form-success h3 { margin: 0 0 8px; font: 600 24px 'Space Grotesk', sans-serif; }
+.nexora-form-success p { margin: 0 0 18px; color: var(--muted); }
+.nexora-btn-row { display: flex; flex-wrap: wrap; gap: 12px; }
+.nexora-btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 999px; font-weight: 700; font-size: 14px; text-decoration: none; }
+.nexora-btn-dark { background: var(--ink); color: #fff; }
+.nexora-btn-dark:hover { color: #fff; background: #000; }
+.nexora-btn-lime { background: var(--lime); color: var(--ink); }
+.nexora-btn-wa { background: #25d366; color: #fff; }
+.nexora-btn-wa:hover { color: #fff; }
+.nexora-btn-outline { border: 1px solid var(--line); color: var(--ink); }
+
+/* ---------- Breadcrumbs ---------- */
+.nexora-breadcrumb { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 18px; color: var(--muted); font-size: 13px; }
+.nexora-breadcrumb a { color: var(--muted); text-decoration: none; }
+.nexora-breadcrumb a:hover { color: var(--ink); }
+.nexora-breadcrumb span { color: var(--ink); font-weight: 600; }
+
+/* ---------- Service detail ---------- */
+.service-detail-page { background: var(--cream); }
+.service-detail-hero { padding: 132px 0 64px; background: radial-gradient(circle at 82% 18%, rgba(217,243,106,.5), transparent 34%), radial-gradient(circle at 12% 84%, rgba(116,89,232,.16), transparent 38%), var(--cream); }
+.service-detail-badge { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border: 1px solid var(--line); border-radius: 999px; background: rgba(255,255,255,.7); color: var(--ink); font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.service-detail-hero h1 { max-width: 860px; margin: 18px 0 14px; font: 600 clamp(34px, 5vw, 60px)/1.05 'Space Grotesk', sans-serif; letter-spacing: -.02em; }
+.service-detail-hero p { max-width: 680px; margin: 0; color: var(--muted); font-size: 17px; line-height: 1.6; }
+.service-detail-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-top: 26px; }
+.service-detail-price { font: 600 28px 'Space Grotesk', sans-serif; }
+.service-detail-strike { color: var(--muted); font-size: 16px; text-decoration: line-through; }
+.service-detail-section { padding: 56px 0 72px; }
+.service-detail-grid { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 40px; align-items: start; }
+.service-detail-main h2 { margin: 0 0 16px; font: 600 26px 'Space Grotesk', sans-serif; }
+.service-detail-main h2 + h2, .service-detail-block + .service-detail-block { margin-top: 38px; }
+.service-detail-features { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 18px; margin: 0 0 6px; padding: 0; list-style: none; }
+.service-detail-features li { display: flex; gap: 10px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 14px; background: #fff; font-size: 14px; line-height: 1.4; }
+.service-detail-features li i { color: #2f9e7a; font-size: 16px; margin-top: 1px; }
+.service-option-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.service-option-card { padding: 22px; border: 1px solid var(--line); border-radius: 18px; background: #fff; }
+.service-option-card strong { display: block; font: 600 22px 'Space Grotesk', sans-serif; }
+.service-option-card small { display: block; margin-top: 6px; color: var(--muted); }
+.service-steps { margin: 0; padding: 0; list-style: none; counter-reset: step; }
+.service-steps li { position: relative; padding: 0 0 22px 52px; counter-increment: step; }
+.service-steps li::before { content: counter(step, decimal-leading-zero); position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--ink); color: var(--lime); font-size: 12px; font-weight: 700; }
+.service-steps strong { display: block; margin-bottom: 3px; font-size: 15px; }
+.service-steps span { color: var(--muted); font-size: 14px; line-height: 1.55; }
+.service-detail-aside { position: sticky; top: 110px; padding: 26px; border: 1px solid var(--line); border-radius: 22px; background: #fff; box-shadow: 0 18px 44px rgba(23,25,29,.08); }
+.service-detail-aside small { display: block; color: var(--muted); font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+.service-detail-aside strong { display: block; margin: 8px 0 4px; font: 600 30px 'Space Grotesk', sans-serif; }
+.service-detail-aside ul { margin: 16px 0; padding: 0 0 0 0; list-style: none; border-top: 1px solid var(--line); }
+.service-detail-aside ul li { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+.service-detail-aside ul li span { color: var(--muted); }
+.service-detail-aside .nexora-btn { width: 100%; justify-content: center; margin-top: 10px; }
+.service-detail-aside .aside-help { margin-top: 14px; font-size: 12px; color: var(--muted); text-align: center; }
+.service-detail-cta { padding: 0 0 78px; }
+.service-detail-cta-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 22px; padding: 34px; border-radius: 26px; background: var(--ink); color: #fff; }
+.service-detail-cta-inner h2 { margin: 0 0 6px; font: 600 28px 'Space Grotesk', sans-serif; color: #fff; }
+.service-detail-cta-inner p { margin: 0; color: rgba(255,255,255,.7); }
+
+/* ---------- Category detail ---------- */
+.category-tile-art { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end; gap: 10px; padding: 24px; background: linear-gradient(135deg, var(--tile-a, #17245f), var(--tile-b, #3343a1)); }
+.category-tile-art i { font-size: 30px; color: rgba(255,255,255,.85); }
+.category-tile-art b { font: 700 18px 'Space Grotesk', sans-serif; color: #fff; opacity: .9; }
+.category-detail-visual .category-tile-art { position: absolute; inset: 0; }
+.category-detail-visual { position: relative; }
+.category-service-card { text-decoration: none; color: inherit; }
+.category-service-card:hover { color: inherit; }
+
+/* ---------- Formats page ---------- */
+.format-filter { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; justify-content: center; margin: 0 0 30px; }
+.format-filter label { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #53699a; }
+.format-filter select { min-width: 260px; padding: 10px 14px; border: 1px solid #c9d5ed; border-radius: 12px; background: #fff; color: #0c1248; font-size: 14px; }
+.website-format-thumb { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+.format-art { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; color: #fff; text-align: center; }
+.format-art i { font-size: 40px; opacity: .92; }
+.format-art span { font: 700 15px 'Space Grotesk', sans-serif; letter-spacing: .04em; text-transform: uppercase; opacity: .9; }
+.format-price { font: 600 20px 'Space Grotesk', sans-serif; color: #0c1248; }
+.website-format-actions .format-price { margin-right: auto; }
+.website-format-category-heading { scroll-margin-top: 120px; }
+
+/* ---------- 404 ---------- */
+.page-404 { display: flex; align-items: center; min-height: 100vh; padding: 140px 0 80px; background: var(--cream); text-align: center; }
+.page-404 .code { font: 700 clamp(80px, 16vw, 160px)/1 'Space Grotesk', sans-serif; color: var(--ink); letter-spacing: -.04em; }
+.page-404 h1 { margin: 10px 0 10px; font: 600 clamp(26px, 4vw, 40px) 'Space Grotesk', sans-serif; }
+.page-404 p { max-width: 520px; margin: 0 auto 26px; color: var(--muted); }
+.page-404 .nexora-btn-row { justify-content: center; }
+
+/* ---------- Contact form extras ---------- */
+.contact-form-card .form-success[hidden], .contact-form-card form[hidden] { display: none !important; }
+.contact-form-card .nexora-form-success { border: 0; padding: 8px 4px; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 991px) {
+  .service-detail-grid { grid-template-columns: 1fr; }
+  .service-detail-aside { position: static; }
+}
+@media (max-width: 767px) {
+  .service-detail-hero { padding: 112px 0 48px; }
+  .service-detail-features, .service-option-grid { grid-template-columns: 1fr; }
+  .service-detail-cta-inner { padding: 26px 22px; }
+  .website-formats-grid { grid-template-columns: 1fr !important; }
+  .format-filter select { min-width: 100%; }
+}
+
+/* Footer grid: services.css ships a 4-column variant; keep the 5-column live layout */
+.site-footer .footer-main{grid-template-columns:1.35fr repeat(4,1fr)}
+@media(max-width:991px){.site-footer .footer-main{grid-template-columns:1fr 1fr}}
+@media(max-width:767px){.site-footer .footer-main{grid-template-columns:1fr 1fr}}
+.category-detail-visual .category-tile-art{justify-content:center;align-items:center;text-align:center;gap:16px}
+.category-detail-visual .category-tile-art i{font-size:64px}
+.category-detail-visual .category-tile-art b{font-size:26px;opacity:1}

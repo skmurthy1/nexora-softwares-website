@@ -1,0 +1,860 @@
+{
+  "groups": [
+    {
+      "key": "websites",
+      "label": "Websites",
+      "tabLabel": "Websites",
+      "icon": "bi-code-slash",
+      "intro": "Fast, mobile-ready websites that turn visitors into customers.",
+      "pitch": "Business · e-Commerce · Portfolio · Directory · LMS",
+      "priceFrom": 5000,
+      "features": [
+        "Mobile-first design",
+        "Free SSL & hosting setup",
+        "SEO & Google Analytics",
+        "WhatsApp chat & enquiry forms"
+      ]
+    },
+    {
+      "key": "software",
+      "label": "Software",
+      "tabLabel": "Software",
+      "icon": "bi-diagram-3",
+      "intro": "Software systems that organize your work and help your team move faster.",
+      "pitch": "CRM · ERP · Billing · Portals · Apps",
+      "priceFrom": 2000,
+      "features": [
+        "Custom dashboards",
+        "Workflow automation",
+        "CRM & integrations",
+        "Roles & permissions"
+      ]
+    },
+    {
+      "key": "branding",
+      "label": "Brand Identity",
+      "tabLabel": "Brand Identity",
+      "icon": "bi-palette",
+      "intro": "Build a consistent brand that people recognize, remember and trust.",
+      "pitch": "Logo · Profile · Cards · Brochures",
+      "priceFrom": 500,
+      "features": [
+        "Logo & brand kit",
+        "Company profile",
+        "Visiting & ID cards",
+        "Brochures & posters"
+      ]
+    },
+    {
+      "key": "marketing",
+      "label": "Digital Marketing",
+      "tabLabel": "Digital Marketing",
+      "icon": "bi-megaphone",
+      "intro": "Practical digital marketing that helps more customers find and choose you.",
+      "pitch": "GMB · YouTube · Social · Promo videos",
+      "priceFrom": 800,
+      "features": [
+        "Google Business Profile",
+        "Social media presence",
+        "Promo videos",
+        "Local SEO setup"
+      ]
+    },
+    {
+      "key": "complete",
+      "label": "Complete Business Online Solutions",
+      "tabLabel": "Complete Solutions",
+      "icon": "bi-layers",
+      "intro": "Everything your business needs online, together in one plan.",
+      "pitch": "Website · CRM · Marketing · Branding",
+      "priceFrom": 3999,
+      "features": [
+        "Business website + hosting",
+        "Workflow & CRM software",
+        "Google Business & social media",
+        "Brand kit & digital card",
+        "Monthly promo content",
+        "Priority support"
+      ]
+    }
+  ],
+  "services": [
+    {
+      "slug": "business-website-design",
+      "name": "Business Website Design",
+      "group": "websites",
+      "priceFrom": 5000,
+      "priceTo": 10000,
+      "priceLabel": "₹5,000 – ₹10,000",
+      "image": "website-designs/business-website.jpg",
+      "popular": true,
+      "blurb": "A credible, lead-focused website for your company with service pages, enquiry forms and WhatsApp chat.",
+      "options": [
+        {
+          "label": "Basic",
+          "price": "₹5,000",
+          "note": "Up to 5 pages"
+        },
+        {
+          "label": "Standard",
+          "price": "₹10,000",
+          "note": "Up to 10 pages"
+        }
+      ],
+      "features": [
+        "Up to 5 or 10 pages",
+        "Mobile-first responsive design",
+        "Enquiry forms & WhatsApp chat",
+        "SEO-ready structure",
+        "Free SSL & hosting setup"
+      ]
+    },
+    {
+      "slug": "ecommerce-website-design",
+      "name": "e-Commerce Website Design",
+      "group": "websites",
+      "priceFrom": 20000,
+      "priceTo": 30000,
+      "priceLabel": "₹20,000 – ₹30,000",
+      "image": "",
+      "popular": true,
+      "blurb": "A complete online store with product catalogue, variants and order checkout through your preferred payment gateway.",
+      "options": [
+        {
+          "label": "Basic",
+          "price": "₹20,000",
+          "note": "Up to 25 products"
+        },
+        {
+          "label": "Standard",
+          "price": "₹30,000",
+          "note": "Up to 50 products"
+        }
+      ],
+      "features": [
+        "Product catalogue & variants",
+        "Cart and checkout flow",
+        "Payment gateway integration",
+        "Order & inventory basics",
+        "SEO-ready product pages"
+      ]
+    },
+    {
+      "slug": "portfolio-website-design",
+      "name": "Portfolio Website Design",
+      "group": "websites",
+      "priceFrom": 5000,
+      "priceTo": 10000,
+      "priceLabel": "₹5,000 – ₹10,000",
+      "image": "",
+      "blurb": "A visual portfolio that presents your best work and turns visitors into enquiries.",
+      "options": [
+        {
+          "label": "Basic",
+          "price": "₹5,000",
+          "note": "Up to 5 pages"
+        },
+        {
+          "label": "Standard",
+          "price": "₹10,000",
+          "note": "Up to 10 pages"
+        }
+      ],
+      "features": [
+        "Project gallery layouts",
+        "About & contact sections",
+        "Enquiry form",
+        "Mobile-first design",
+        "SEO-ready structure"
+      ]
+    },
+    {
+      "slug": "educational-website-design",
+      "name": "Educational Website Design",
+      "group": "websites",
+      "priceFrom": 5000,
+      "priceTo": 10000,
+      "priceLabel": "₹5,000 – ₹10,000",
+      "image": "",
+      "blurb": "Course listings, faculty profiles and admission enquiry forms for schools, institutes and academies.",
+      "options": [
+        {
+          "label": "Basic",
+          "price": "₹5,000",
+          "note": "Up to 5 pages"
+        },
+        {
+          "label": "Standard",
+          "price": "₹10,000",
+          "note": "Up to 10 pages"
+        }
+      ],
+      "features": [
+        "Course & programme pages",
+        "Faculty profiles",
+        "Admission enquiry forms",
+        "Notice & event sections",
+        "Mobile-first design"
+      ]
+    },
+    {
+      "slug": "one-page-website-design",
+      "name": "One-Page Website Design",
+      "group": "websites",
+      "priceFrom": 5000,
+      "priceTo": 10000,
+      "priceLabel": "₹5,000 – ₹10,000",
+      "image": "website-designs/one-page-website.jpg",
+      "blurb": "A fast, mobile-first one-page site that puts your services, proof and contact details in one scroll.",
+      "options": [
+        {
+          "label": "Basic",
+          "price": "₹5,000",
+          "note": "Single page, core sections"
+        },
+        {
+          "label": "Standard",
+          "price": "₹10,000",
+          "note": "Single page, extended sections"
+        }
+      ],
+      "features": [
+        "Single-page layout",
+        "Sticky navigation",
+        "Enquiry form & WhatsApp",
+        "Fast loading",
+        "SEO-ready structure"
+      ]
+    },
+    {
+      "slug": "directory-website-design",
+      "name": "Directory Website Design",
+      "group": "websites",
+      "priceFrom": 5000,
+      "priceTo": 10000,
+      "priceLabel": "₹5,000 – ₹10,000",
+      "image": "website-designs/directory-website.jpg",
+      "blurb": "A searchable directory of listings with categories, filters and business detail pages.",
+      "options": [
+        {
+          "label": "Basic",
+          "price": "₹5,000",
+          "note": "Up to 5 pages"
+        },
+        {
+          "label": "Standard",
+          "price": "₹10,000",
+          "note": "Up to 10 pages"
+        }
+      ],
+      "features": [
+        "Listing categories & filters",
+        "Business detail pages",
+        "Search functionality",
+        "Enquiry forms",
+        "SEO-ready structure"
+      ]
+    },
+    {
+      "slug": "membership-website-design",
+      "name": "Membership Website Design",
+      "group": "websites",
+      "priceFrom": 5000,
+      "priceTo": 10000,
+      "priceLabel": "₹5,000 – ₹10,000",
+      "image": "website-designs/membership-website.jpg",
+      "blurb": "Gated content, member sign-ups and subscription-ready pages for communities and clubs.",
+      "options": [
+        {
+          "label": "Basic",
+          "price": "₹5,000",
+          "note": "Up to 5 pages"
+        },
+        {
+          "label": "Standard",
+          "price": "₹10,000",
+          "note": "Up to 10 pages"
+        }
+      ],
+      "features": [
+        "Member sign-up flows",
+        "Gated content pages",
+        "Subscription-ready structure",
+        "Member enquiry support",
+        "Mobile-first design"
+      ]
+    },
+    {
+      "slug": "forums-website-design",
+      "name": "Forums Website Design",
+      "group": "websites",
+      "priceFrom": 5000,
+      "priceTo": 10000,
+      "priceLabel": "₹5,000 – ₹10,000",
+      "image": "website-designs/forum-website.jpg",
+      "blurb": "Discussion boards with categories, threads and member profiles for your community.",
+      "options": [
+        {
+          "label": "Basic",
+          "price": "₹5,000",
+          "note": "Up to 5 pages"
+        },
+        {
+          "label": "Standard",
+          "price": "₹10,000",
+          "note": "Up to 10 pages"
+        }
+      ],
+      "features": [
+        "Board categories & threads",
+        "Member profiles",
+        "Moderation-ready structure",
+        "Search",
+        "Mobile-first design"
+      ]
+    },
+    {
+      "slug": "magazine-website-design",
+      "name": "Magazine Website Design",
+      "group": "websites",
+      "priceFrom": 5000,
+      "priceTo": 10000,
+      "priceLabel": "₹5,000 – ₹10,000",
+      "image": "website-designs/magazine-website.jpg",
+      "blurb": "A content-rich magazine layout with categories, featured stories and author pages.",
+      "options": [
+        {
+          "label": "Basic",
+          "price": "₹5,000",
+          "note": "Up to 5 pages"
+        },
+        {
+          "label": "Standard",
+          "price": "₹10,000",
+          "note": "Up to 10 pages"
+        }
+      ],
+      "features": [
+        "Featured story layouts",
+        "Category & tag pages",
+        "Author profiles",
+        "Ad-ready slots",
+        "SEO-ready structure"
+      ]
+    },
+    {
+      "slug": "news-website-design",
+      "name": "News Website Design",
+      "group": "websites",
+      "priceFrom": 5000,
+      "priceTo": 10000,
+      "priceLabel": "₹5,000 – ₹10,000",
+      "image": "website-designs/news-website.jpg",
+      "blurb": "A fast news portal with breaking-story layout, categories and editorial workflow.",
+      "options": [
+        {
+          "label": "Basic",
+          "price": "₹5,000",
+          "note": "Up to 5 pages"
+        },
+        {
+          "label": "Standard",
+          "price": "₹10,000",
+          "note": "Up to 10 pages"
+        }
+      ],
+      "features": [
+        "Breaking news layout",
+        "Category sections",
+        "Editorial structure",
+        "Fast loading",
+        "SEO-ready structure"
+      ]
+    },
+    {
+      "slug": "nonprofit-website-design",
+      "name": "Nonprofit Website Design",
+      "group": "websites",
+      "priceFrom": 5000,
+      "priceTo": 10000,
+      "priceLabel": "₹5,000 – ₹10,000",
+      "image": "website-designs/nonprofit-website.jpg",
+      "blurb": "A mission-led website with donation enquiries, programme pages and volunteer forms.",
+      "options": [
+        {
+          "label": "Basic",
+          "price": "₹5,000",
+          "note": "Up to 5 pages"
+        },
+        {
+          "label": "Standard",
+          "price": "₹10,000",
+          "note": "Up to 10 pages"
+        }
+      ],
+      "features": [
+        "Mission & programme pages",
+        "Donation enquiry forms",
+        "Volunteer sign-up",
+        "Impact stories",
+        "Mobile-first design"
+      ]
+    },
+    {
+      "slug": "celebrity-website-design",
+      "name": "Celebrity Website Design",
+      "group": "websites",
+      "priceFrom": 5000,
+      "priceTo": 10000,
+      "priceLabel": "₹5,000 – ₹10,000",
+      "image": "website-designs/celebrity-website.jpg",
+      "blurb": "A fan-focused personal brand site with gallery, events and media coverage.",
+      "options": [
+        {
+          "label": "Basic",
+          "price": "₹5,000",
+          "note": "Up to 5 pages"
+        },
+        {
+          "label": "Standard",
+          "price": "₹10,000",
+          "note": "Up to 10 pages"
+        }
+      ],
+      "features": [
+        "Gallery & media sections",
+        "Event listings",
+        "Fan enquiry forms",
+        "Social integrations",
+        "Mobile-first design"
+      ]
+    },
+    {
+      "slug": "blogs-website-design",
+      "name": "Blogs Website Design",
+      "group": "websites",
+      "priceFrom": 5000,
+      "priceTo": 10000,
+      "priceLabel": "₹5,000 – ₹10,000",
+      "image": "website-designs/blog-website.jpg",
+      "blurb": "A clean blog platform with categories, tags and SEO-ready article pages.",
+      "options": [
+        {
+          "label": "Basic",
+          "price": "₹5,000",
+          "note": "Up to 5 pages"
+        },
+        {
+          "label": "Standard",
+          "price": "₹10,000",
+          "note": "Up to 10 pages"
+        }
+      ],
+      "features": [
+        "Article & category layouts",
+        "Author sections",
+        "Newsletter sign-up",
+        "SEO-ready structure",
+        "Fast loading"
+      ]
+    },
+    {
+      "slug": "web-portals-website-design",
+      "name": "Web Portals Website Design",
+      "group": "websites",
+      "priceFrom": 5000,
+      "priceTo": 10000,
+      "priceLabel": "₹5,000 – ₹10,000",
+      "image": "",
+      "blurb": "A secure web portal with dashboards, user roles and data-driven modules.",
+      "options": [
+        {
+          "label": "Basic",
+          "price": "₹5,000",
+          "note": "Up to 5 pages"
+        },
+        {
+          "label": "Standard",
+          "price": "₹10,000",
+          "note": "Up to 10 pages"
+        }
+      ],
+      "features": [
+        "Login & user roles",
+        "Dashboard layouts",
+        "Data-driven modules",
+        "Secure structure",
+        "Mobile-first design"
+      ]
+    },
+    {
+      "slug": "workflow-management-and-crm-software",
+      "name": "Workflow Management & CRM Software",
+      "group": "software",
+      "priceFrom": 2000,
+      "priceTo": 5000,
+      "priceLabel": "₹2,000 launch price",
+      "struckPrice": "₹25,000",
+      "image": "",
+      "popular": true,
+      "blurb": "Organize leads, follow-ups and team work in one custom CRM with dashboards and automation.",
+      "options": [
+        {
+          "label": "Launch offer",
+          "price": "₹2,000",
+          "note": "Limited-time price (list ₹25,000)"
+        },
+        {
+          "label": "Custom build",
+          "price": "Quote",
+          "note": "ERP, billing & GST, portals, apps from ₹3,000"
+        }
+      ],
+      "features": [
+        "Custom dashboards",
+        "Lead & follow-up management",
+        "Workflow automation",
+        "Roles & permissions",
+        "ERP, billing & GST modules on request"
+      ]
+    },
+    {
+      "slug": "logo-design",
+      "name": "Logo Design",
+      "group": "branding",
+      "priceFrom": 3000,
+      "priceLabel": "₹3,000",
+      "image": "",
+      "popular": true,
+      "blurb": "A distinctive logo and starter brand kit that makes your business instantly recognizable.",
+      "options": [
+        {
+          "label": "Logo package",
+          "price": "₹3,000",
+          "note": "Concepts, revisions & source files"
+        }
+      ],
+      "features": [
+        "Multiple logo concepts",
+        "Revision rounds",
+        "Source files & formats",
+        "Starter brand usage guide",
+        "Print & digital ready"
+      ]
+    },
+    {
+      "slug": "visiting-card-design",
+      "name": "Visiting Card Design",
+      "group": "branding",
+      "priceFrom": 2000,
+      "priceLabel": "₹2,000",
+      "image": "",
+      "blurb": "Professional visiting cards designed to match your brand and print perfectly.",
+      "options": [
+        {
+          "label": "Card design",
+          "price": "₹2,000",
+          "note": "Front & back, print-ready"
+        }
+      ],
+      "features": [
+        "Front & back design",
+        "Print-ready files",
+        "Brand-matched colours",
+        "Two concept options",
+        "Quick turnaround"
+      ]
+    },
+    {
+      "slug": "id-card-design",
+      "name": "ID Card Design",
+      "group": "branding",
+      "priceFrom": 1000,
+      "priceLabel": "₹1,000",
+      "image": "",
+      "blurb": "Clean, professional ID cards for your staff, students or members.",
+      "options": [
+        {
+          "label": "ID card design",
+          "price": "₹1,000",
+          "note": "Print-ready template"
+        }
+      ],
+      "features": [
+        "Professional layout",
+        "Photo & details placement",
+        "Print-ready files",
+        "Brand-matched design",
+        "Fast delivery"
+      ]
+    },
+    {
+      "slug": "brochure-design",
+      "name": "Brochure Design",
+      "group": "branding",
+      "priceFrom": 3000,
+      "priceLabel": "₹3,000",
+      "image": "",
+      "blurb": "Informative, visual brochures that explain your products and services at a glance.",
+      "options": [
+        {
+          "label": "Brochure",
+          "price": "₹3,000",
+          "note": "Multi-page layout, print-ready"
+        }
+      ],
+      "features": [
+        "Attractive layout",
+        "Print-ready files",
+        "Brand-consistent design",
+        "Image & copy support",
+        "Multiple pages"
+      ]
+    },
+    {
+      "slug": "pamphlet-design",
+      "name": "Pamphlet Design",
+      "group": "branding",
+      "priceFrom": 3000,
+      "priceLabel": "₹3,000",
+      "image": "",
+      "blurb": "Eye-catching pamphlets for offers, launches and local promotions.",
+      "options": [
+        {
+          "label": "Pamphlet",
+          "price": "₹3,000",
+          "note": "Print-ready design"
+        }
+      ],
+      "features": [
+        "Bold, offer-led layout",
+        "Print-ready files",
+        "Brand-matched colours",
+        "Fast turnaround",
+        "Digital version included"
+      ]
+    },
+    {
+      "slug": "company-profile-creation",
+      "name": "Company Profile Creation",
+      "group": "branding",
+      "priceFrom": 5000,
+      "priceLabel": "₹5,000",
+      "image": "",
+      "blurb": "A polished company profile that wins tenders, meetings and first impressions.",
+      "options": [
+        {
+          "label": "Company profile",
+          "price": "₹5,000",
+          "note": "Design + content layout"
+        }
+      ],
+      "features": [
+        "Professional multi-page design",
+        "Content structuring",
+        "Print & digital versions",
+        "Brand-consistent visuals",
+        "Corporate-ready"
+      ]
+    },
+    {
+      "slug": "posters-design",
+      "name": "Posters Design",
+      "group": "branding",
+      "priceFrom": 500,
+      "priceLabel": "₹500",
+      "image": "",
+      "blurb": "Quick, sharp posters for offers, events and social media announcements.",
+      "options": [
+        {
+          "label": "Poster",
+          "price": "₹500",
+          "note": "Single poster design"
+        }
+      ],
+      "features": [
+        "Offer & event layouts",
+        "Social-ready sizes",
+        "Print-ready option",
+        "Brand-matched design",
+        "Fast delivery"
+      ]
+    },
+    {
+      "slug": "gmb-account-creation",
+      "name": "Google Business Profile (GMB) Setup",
+      "group": "marketing",
+      "priceFrom": 2500,
+      "priceLabel": "₹2,500",
+      "image": "",
+      "popular": true,
+      "blurb": "Get found on Google Maps and local search with a complete, optimized Business Profile.",
+      "options": [
+        {
+          "label": "GMB setup",
+          "price": "₹2,500",
+          "note": "Profile creation & optimisation"
+        }
+      ],
+      "features": [
+        "Profile creation & verification",
+        "Category & service setup",
+        "Photos & description",
+        "Google Maps presence",
+        "Review guidance"
+      ]
+    },
+    {
+      "slug": "youtube-channel-creation",
+      "name": "YouTube Channel Setup",
+      "group": "marketing",
+      "priceFrom": 1000,
+      "priceLabel": "₹1,000",
+      "image": "",
+      "blurb": "A professional YouTube presence with branded channel art and optimized setup.",
+      "options": [
+        {
+          "label": "Channel setup",
+          "price": "₹1,000",
+          "note": "Branding & optimisation"
+        }
+      ],
+      "features": [
+        "Channel creation & branding",
+        "Banner & logo setup",
+        "About section optimisation",
+        "Playlist structure",
+        "Upload guidance"
+      ]
+    },
+    {
+      "slug": "smb-account",
+      "name": "Social Media Business (SMB) Account",
+      "group": "marketing",
+      "priceFrom": 4000,
+      "priceLabel": "₹4,000",
+      "image": "",
+      "blurb": "Professional social media business accounts, set up and branded for growth.",
+      "options": [
+        {
+          "label": "SMB setup",
+          "price": "₹4,000",
+          "note": "Profiles, branding & basics"
+        }
+      ],
+      "features": [
+        "Business profile setup",
+        "Branded cover & avatar",
+        "Bio & contact optimisation",
+        "Basic content plan",
+        "Posting guidance"
+      ]
+    },
+    {
+      "slug": "digital-visiting-card",
+      "name": "Digital Visiting Card",
+      "group": "marketing",
+      "priceFrom": 1000,
+      "priceLabel": "₹1,000",
+      "image": "",
+      "blurb": "A shareable digital card with your contact details, services and WhatsApp link.",
+      "options": [
+        {
+          "label": "Digital card",
+          "price": "₹1,000",
+          "note": "Shareable link & design"
+        }
+      ],
+      "features": [
+        "Shareable digital link",
+        "Click-to-call & WhatsApp",
+        "Services & social links",
+        "Mobile-optimised",
+        "Brand-matched design"
+      ]
+    },
+    {
+      "slug": "calendar-wishes",
+      "name": "Calendar Wishes",
+      "group": "marketing",
+      "priceFrom": 5000,
+      "priceLabel": "₹5,000",
+      "image": "",
+      "blurb": "Ready-to-post festival and occasion creatives that keep your brand visible all year.",
+      "options": [
+        {
+          "label": "Calendar pack",
+          "price": "₹5,000",
+          "note": "Monthly occasion creatives"
+        }
+      ],
+      "features": [
+        "Festival & occasion designs",
+        "Brand-matched templates",
+        "Social-ready sizes",
+        "Monthly content",
+        "Ready to post"
+      ]
+    },
+    {
+      "slug": "digital-promo-videos",
+      "name": "Digital Promo Videos",
+      "group": "marketing",
+      "priceFrom": 800,
+      "priceTo": 1500,
+      "priceLabel": "₹800 – ₹1,500",
+      "image": "",
+      "blurb": "Short promo videos for ads and social media, available in standard and full HD quality.",
+      "options": [
+        {
+          "label": "30 sec",
+          "price": "₹800",
+          "note": "Standard quality"
+        },
+        {
+          "label": "60 sec",
+          "price": "₹1,500",
+          "note": "Full HD quality"
+        }
+      ],
+      "features": [
+        "30s or 60s video",
+        "Ad & social ready",
+        "Standard or full HD",
+        "Brand-matched style",
+        "Fast delivery"
+      ]
+    },
+    {
+      "slug": "complete-business-online-solutions",
+      "name": "Complete Business Online Solutions",
+      "group": "complete",
+      "priceFrom": 3999,
+      "priceTo": 9999,
+      "priceLabel": "₹3,999 – ₹9,999",
+      "image": "",
+      "popular": true,
+      "blurb": "Everything your business needs online in one subscription — website, CRM, marketing and branding.",
+      "options": [
+        {
+          "label": "Quarterly",
+          "price": "₹3,999",
+          "note": "3 months"
+        },
+        {
+          "label": "Annual",
+          "price": "₹9,999",
+          "note": "12 months — best value"
+        }
+      ],
+      "features": [
+        "Business website + hosting",
+        "Workflow and CRM software",
+        "Google Business and social media",
+        "Brand kit and digital visiting card",
+        "Monthly promo content",
+        "Priority support"
+      ]
+    }
+  ]
+}

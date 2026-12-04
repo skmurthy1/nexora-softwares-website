@@ -1,0 +1,18 @@
+body.page-policy .inner-hero h1 {
+  color: #080f35;
+}
+
+body.page-policy .policy-content {
+  color: #65728d;
+  font-size: 16px;
+  line-height: 1.75;
+}
+
+body.page-policy .policy-content p {
+  margin-bottom: 1.15rem;
+}
+
+body.page-policy .policy-content strong {
+  color: inherit;
+  font-weight: 700 !important;
+}

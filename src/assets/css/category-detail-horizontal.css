@@ -1,0 +1,51 @@
+@media (min-width: 992px) {
+  .category-detail-visual,
+  .category-detail-visual img {
+    height: 360px;
+    min-height: 0;
+  }
+}
+
+.category-services-grid .category-service-card {
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr);
+  column-gap: 14px;
+  align-items: start;
+}
+
+.category-services-grid .category-service-icon {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  margin: 0;
+}
+
+.category-services-grid .category-service-card h3 {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.category-services-grid .category-service-card p {
+  grid-column: 2;
+  grid-row: 2;
+}
+
+.category-detail-copy .category-detail-note {
+  margin: -18px 0 18px;
+  max-width: 510px;
+  color: #526b9b;
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+.category-detail-copy > p {
+  text-align: justify;
+}
+
+@media (min-width: 768px) {
+  .category-detail-visual,
+  .category-detail-visual img {
+    min-height: 360px;
+    height: 360px;
+  }
+}
