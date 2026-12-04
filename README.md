@@ -166,6 +166,8 @@ For content-only updates, rebuild step 1, upload `dist/` into `/srv/fixsolar/dis
 
 CSP violations are reported to `/csp-report`, which returns 204 and logs the payload to the container's stdout (`docker compose logs web`).
 
+The CSP keeps `style-src 'unsafe-inline'` on purpose: pages use `style="..."` attributes (hero backgrounds, per-item colour accents), so a nonce would require rewriting every generated page. `script-src` stays `'self'` plus the Google Ads/Analytics hosts — there are no inline event handlers in the output.
+
 Notes:
 - The DB port is not published; only the site and API are reachable through Traefik.
 - Compose project name is `fixsolar`, so containers are `fixsolar-web-1`, `fixsolar-api-1`, `fixsolar-db-1`.
