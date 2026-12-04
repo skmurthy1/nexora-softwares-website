@@ -18,6 +18,10 @@ Captured from the live deployment at https://fixsolar.site (1440×900).
 
 ![Contact page](docs/screenshots/contact.png)
 
+Mobile home page (390px viewport):
+
+<img src="docs/screenshots/home-mobile.png" alt="Home page on mobile" width="390">
+
 
 ## Requirements
 
