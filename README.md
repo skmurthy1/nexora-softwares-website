@@ -4,6 +4,21 @@ Marketing site for Nexora Softwares: a dependency-free static build (94 pages) c
 
 Live test deployment: https://fixsolar.site
 
+## Screenshots
+
+Captured from the live deployment at https://fixsolar.site (1440×900).
+
+| Home | Pricing |
+| --- | --- |
+| ![Home page](docs/screenshots/home.png) | ![Pricing page](docs/screenshots/pricing.png) |
+
+| Industry categories | Website formats |
+| --- | --- |
+| ![Categories page](docs/screenshots/categories.png) | ![Formats page](docs/screenshots/formats.png) |
+
+![Contact page](docs/screenshots/contact.png)
+
+
 ## Requirements
 
 - Node.js 22+ (uses the built-in `node:sqlite` on the VPS build; the site builder itself has no dependencies)
