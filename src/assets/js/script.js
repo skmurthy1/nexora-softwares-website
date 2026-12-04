@@ -1,25 +1,4 @@
 document.addEventListener('DOMContentLoaded', () => {
-  if (window.matchMedia('(max-width: 767px)').matches) {
-    const hideHerculesBadge = () => {
-      document.querySelectorAll('body *').forEach(element => {
-        const text = (element.innerText || element.textContent || '').trim();
-        if (!/built with hercules/i.test(text) || text.length > 80) return;
-        let target = element;
-        while (target.parentElement && target.parentElement !== document.body && /built with hercules/i.test((target.parentElement.innerText || target.parentElement.textContent || '').trim()) && target.parentElement.children.length <= 4) target = target.parentElement;
-        target.style.setProperty('display', 'none', 'important');
-      });
-      // Do not hide application iframes. The React shell, website editor, and
-      // its live preview all rely on iframes on small screens. Only target an
-      // iframe when its own metadata identifies it as the Hercules badge.
-      document.querySelectorAll('iframe[id*="hercules" i],iframe[class*="hercules" i],iframe[aria-label*="hercules" i],iframe[title*="hercules" i],[id*="hercules" i],[class*="hercules" i],[aria-label*="hercules" i],[title*="hercules" i]').forEach(element => element.style.setProperty('display', 'none', 'important'));
-      document.querySelectorAll('body *').forEach(element => {
-        const style = getComputedStyle(element), rect = element.getBoundingClientRect();
-        if ((style.position === 'fixed' || style.position === 'sticky') && rect.width > 100 && rect.width < 320 && rect.height > 25 && rect.height < 100 && rect.right > window.innerWidth - 330 && rect.bottom > window.innerHeight - 120 && /rgb\(0, 0, 0\)|rgb\(10, 10, 10\)|rgb\(17, 17, 17\)|rgb\(20, 20, 20\)/.test(style.backgroundColor)) element.style.setProperty('display', 'none', 'important');
-      });
-    };
-    hideHerculesBadge();
-    new MutationObserver(hideHerculesBadge).observe(document.body, { childList: true, subtree: true });
-  }
   document.querySelectorAll('.feature-row').forEach(row => {
     const content = row.innerHTML;
     row.insertAdjacentHTML('beforeend', content + content);
@@ -42,6 +21,26 @@ document.addEventListener('DOMContentLoaded', () => {
       `<article class="testimonial-card"><div class="quote-stars">${stars}</div><p>${quote}</p><div class="person"><span class="person-avatar ${avatar}">${initial}</span><div><b>${name}</b><small>${company}</small></div></div></article>`
     ).join(''));
   });
+
+  /* Pause control for auto-scrolling testimonial rows (WCAG 2.2.2) */
+  const movingRows = document.querySelectorAll('.testimonial-section, .categories-testimonials, .work-reference-testimonials');
+  movingRows.forEach(section => {
+    if (section.querySelector('.ticker-toggle')) return;
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'ticker-toggle';
+    button.setAttribute('aria-pressed', 'false');
+    button.innerHTML = '<i class="bi bi-pause-fill" aria-hidden="true"></i> Pause scrolling';
+    button.addEventListener('click', () => {
+      const paused = section.classList.toggle('ticker-paused');
+      button.setAttribute('aria-pressed', paused ? 'true' : 'false');
+      button.innerHTML = paused ? '<i class="bi bi-play-fill" aria-hidden="true"></i> Resume scrolling' : '<i class="bi bi-pause-fill" aria-hidden="true"></i> Pause scrolling';
+    });
+    const heading = section.querySelector('.feature-heading, .categories-testimonials-heading, .work-reference-testimonial-heading');
+    if (heading) heading.appendChild(button);
+    else section.prepend(button);
+  });
+
   const input = document.querySelector('#serviceSearch');
   const message = document.querySelector('#searchMessage');
   const cards = [...document.querySelectorAll('.service-item')];
@@ -164,19 +163,22 @@ document.addEventListener('DOMContentLoaded', () => {
     }, { threshold: 0.15 });
     servicesCtaObserver.observe(servicesCta);
   }
-  if (!input) return;
-  input.addEventListener('input', () => {
-    const term = input.value.trim().toLowerCase();
-    let visible = 0;
-    cards.forEach(card => {
-      const match = !term || card.dataset.search.includes(term);
-      card.classList.toggle('d-none', !match);
-      if (match) visible++;
+
+  if (input) {
+    input.addEventListener('input', () => {
+      const term = input.value.trim().toLowerCase();
+      let visible = 0;
+      cards.forEach(card => {
+        const match = !term || card.dataset.search.includes(term);
+        card.classList.toggle('d-none', !match);
+        if (match) visible++;
+      });
+      message.textContent = term && !visible ? 'No service found — try “website”, “CRM”, “branding”, or “marketing”.' : '';
     });
-    message.textContent = term && !visible ? 'No service found — try “website”, “CRM”, “branding”, or “marketing”.' : '';
-  });
+  }
+
   const nav = document.querySelector('.site-nav');
-  window.addEventListener('scroll', () => nav?.classList.toggle('scrolled', window.scrollY > 20));
+  window.addEventListener('scroll', () => nav?.classList.toggle('scrolled', window.scrollY > 20), { passive: true });
 
   if (!window.bootstrap) {
     const menu = document.getElementById('mainNav');
@@ -189,5 +191,4 @@ document.addEventListener('DOMContentLoaded', () => {
     menuToggle?.addEventListener('click', () => setMenuState(!menu?.classList.contains('show')));
     menuClose?.addEventListener('click', () => setMenuState(false));
   }
-
 });

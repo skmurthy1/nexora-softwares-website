@@ -1,0 +1,75 @@
+name: fixsolar
+
+services:
+  web:
+    image: nginx:1.27-alpine
+    restart: unless-stopped
+    volumes:
+      - ./dist:/usr/share/nginx/html:ro
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    ports:
+      - "127.0.0.1:8099:80"
+    networks:
+      - coolify
+      - internal
+    labels:
+      - traefik.enable=true
+      - traefik.docker.network=coolify
+      - traefik.http.middlewares.fixsolar-redirect.redirectscheme.scheme=https
+      - traefik.http.routers.fixsolar-http.entrypoints=http
+      - traefik.http.routers.fixsolar-http.rule=Host(`fixsolar.site`) || Host(`www.fixsolar.site`)
+      - traefik.http.routers.fixsolar-http.middlewares=fixsolar-redirect
+      - traefik.http.routers.fixsolar.entrypoints=https
+      - traefik.http.routers.fixsolar.rule=Host(`fixsolar.site`) || Host(`www.fixsolar.site`)
+      - traefik.http.routers.fixsolar.tls.certresolver=letsencrypt
+      - traefik.http.routers.fixsolar.service=fixsolar
+      - traefik.http.services.fixsolar.loadbalancer.server.port=80
+    depends_on:
+      - api
+
+  api:
+    build: ./server
+    restart: unless-stopped
+    environment:
+      PORT: "3310"
+      HOST: "0.0.0.0"
+      DATABASE_URL: postgres://fixsolar:${DB_PASSWORD}@db:5432/fixsolar
+      SITE_HOSTS: fixsolar.site,www.fixsolar.site
+      RESEND_API_KEY: ${RESEND_API_KEY:-}
+      INQUIRY_TO: ${INQUIRY_TO:-cs@nexorasoftwares.com}
+      INQUIRY_FROM: ${INQUIRY_FROM:-Nexora Leads <onboarding@resend.dev>}
+    networks:
+      - internal
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:3310/api/health >/dev/null || exit 1"]
+      interval: 10s
+      timeout: 3s
+      retries: 12
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: fixsolar
+      POSTGRES_USER: fixsolar
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    networks:
+      - internal
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U fixsolar -d fixsolar"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+networks:
+  coolify:
+    external: true
+  internal:
+
+volumes:
+  pgdata:

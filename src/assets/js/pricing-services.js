@@ -30,4 +30,21 @@ document.addEventListener('DOMContentLoaded', function () {
       tabs[next].focus();
     });
   });
+
+  var hashMap = {
+    websites: 'websites', software: 'software', crm: 'software',
+    marketing: 'marketing', branding: 'branding',
+    complete: 'complete', 'complete-business-online-solutions': 'complete'
+  };
+
+  function applyHash() {
+    var target = hashMap[window.location.hash.replace('#', '')];
+    if (!target) return;
+    var tab = document.getElementById('pricing-tab-' + target) ||
+      section.querySelector('[data-pricing-category="' + target + '"]');
+    if (tab) selectTab(tab);
+  }
+
+  applyHash();
+  window.addEventListener('hashchange', applyHash);
 });

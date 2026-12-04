@@ -8,6 +8,14 @@
   function $(sel, root) { return (root || document).querySelector(sel); }
   function $all(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
 
+  document.addEventListener('error', function (event) {
+    var img = event.target;
+    if (img && img.tagName === 'IMG' && img.dataset && img.dataset.fallback &&
+      img.getAttribute('src') !== img.dataset.fallback) {
+      img.src = img.dataset.fallback;
+    }
+  }, true);
+
   /* ---------------- Pricing tabs + deep links ---------------- */
   function activatePricingTab(category) {
     if (!category) return;
@@ -15,7 +23,8 @@
       document.querySelector('[data-pricing-category="' + category + '"]');
     if (tab) {
       tab.click();
-      tab.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      var section = document.querySelector('.service-pricing') || tab;
+      section.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
   }
 
@@ -114,10 +123,12 @@
         var message = String(data.get('message') || '').trim();
         var honeypot = String(data.get('company_website') || '');
         var started = Number(data.get('started') || 0);
+        var consent = Boolean(data.get('consent'));
 
         if (name.length < 2) { setError('Please enter your name.'); return; }
-        if (!/^[6-9]\d{9}$/.test(phone)) { setError('Please enter a valid 10-digit mobile number.'); return; }
+        if (!/^\d{8,15}$/.test(phone)) { setError('Please enter a valid phone number with country code, e.g. +91 98805 22522.'); return; }
         if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { setError('Please enter a valid email address or leave it blank.'); return; }
+        if (!consent) { setError('Please accept the Privacy Policy so we can reply to your enquiry.'); return; }
         if (honeypot) { return; }
         if (started && Date.now() - started < 3000) { setError('Please take a moment and submit again.'); return; }
 
@@ -131,6 +142,7 @@
           page: document.title,
           referrer: document.referrer || '',
           utm: new URLSearchParams(window.location.search).get('utm_source') || '',
+          consent: true,
           started: started || Date.now()
         };
 
@@ -173,11 +185,21 @@
       var serviceField = form.querySelector('[name="service"]');
       if (serviceParam && serviceField) {
         var wanted = serviceParam.toLowerCase().replace(/[-_]+/g, ' ').trim();
+        var synonyms = {
+          websites: 'website', website: 'website',
+          software: 'software', crm: 'crm', erp: 'erp',
+          branding: 'identity', brand: 'identity',
+          marketing: 'marketing', 'digital marketing': 'marketing',
+          complete: 'complete'
+        };
+        var wantedKey = synonyms[wanted] || wanted;
         var matched = false;
         $all('option', serviceField).forEach(function (opt) {
           if (matched) return;
           var value = opt.value.toLowerCase().replace(/[-_]+/g, ' ').trim();
-          if (value && (value === wanted || value.indexOf(wanted) !== -1 || wanted.indexOf(value) !== -1)) {
+          var text = opt.textContent.toLowerCase().replace(/[-_]+/g, ' ').trim();
+          if (value && (value === wanted || value.indexOf(wanted) !== -1 || wanted.indexOf(value) !== -1 ||
+            (wantedKey && (value.indexOf(wantedKey) !== -1 || text.indexOf(wantedKey) !== -1)))) {
             serviceField.value = opt.value;
             matched = true;
           }
@@ -186,7 +208,8 @@
           $all('optgroup', serviceField).forEach(function (group) {
             if (matched) return;
             var label = group.label.toLowerCase().replace(/[-_]+/g, ' ').trim();
-            if (label && (label.indexOf(wanted) !== -1 || wanted.indexOf(label) !== -1)) {
+            if (label && (label.indexOf(wanted) !== -1 || wanted.indexOf(label) !== -1 ||
+              (wantedKey && label.indexOf(wantedKey) !== -1))) {
               var first = group.querySelector('option');
               if (first) { serviceField.value = first.value; matched = true; }
             }

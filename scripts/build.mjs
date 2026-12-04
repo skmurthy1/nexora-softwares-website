@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import crypto from 'node:crypto';
 
 const ROOT = process.cwd();
 const SRC = path.join(ROOT, 'src');
@@ -86,6 +87,36 @@ const CSS_FILES = [
   'additions.css?v=2'
 ];
 
+/* Bundles are written once per build; pages reference the hashed names. */
+let CSS_BUNDLE = '/assets/css/site.css';
+let JS_BUNDLE = '/assets/js/app.js';
+
+function bundleAssets() {
+  const stripQuery = (f) => f.split('?')[0];
+  const readAsset = (p) => fs.readFileSync(path.join(SRC, 'assets', p), 'utf8');
+  const cssParts = [
+    readAsset('fonts/fonts.css'),
+    readAsset('vendor/bootstrap.min.css'),
+    readAsset('vendor/bootstrap-icons.min.css'),
+    ...CSS_FILES.map((f) => readAsset('css/' + stripQuery(f)))
+  ];
+  let css = cssParts.join('\n');
+  css = css.replace(/url\((["']?)(?:\.\/)?fonts\//g, 'url($1/assets/vendor/fonts/');
+  const cssHash = crypto.createHash('sha1').update(css).digest('hex').slice(0, 10);
+  fs.writeFileSync(path.join(DIST, 'assets/css/site.' + cssHash + '.css'), css);
+  CSS_BUNDLE = '/assets/css/site.' + cssHash + '.css';
+
+  const jsParts = [
+    readAsset('js/script.js'),
+    readAsset('js/site.js'),
+    readAsset('js/pricing-services.js')
+  ];
+  const js = jsParts.join('\n;\n');
+  const jsHash = crypto.createHash('sha1').update(js).digest('hex').slice(0, 10);
+  fs.writeFileSync(path.join(DIST, 'assets/js/app.' + jsHash + '.js'), js);
+  JS_BUNDLE = '/assets/js/app.' + jsHash + '.js';
+}
+
 function analyticsSnippet() {
   if (!site.analytics || site.analytics.enabled !== true) return '';
   const tag = site.analytics.googleTag;
@@ -94,25 +125,57 @@ function analyticsSnippet() {
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${tag}');${ads ? `gtag('config','${ads}');` : ''}</script>`;
 }
 
-function head({ title, description, canonical, extraHead = '' }) {
-  const css = CSS_FILES.map((f) => `<link rel="stylesheet" href="/assets/css/${f}">`).join('');
+function pageTitle(base) {
+  return base.length + site.name.length + 3 <= 65 ? `${base} — ${site.name}` : `${base} — Nexora`;
+}
+
+function clipDesc(text, max = 158) {
+  const t = text.replace(/\s+/g, ' ').trim();
+  if (t.length <= max) return t;
+  const cut = t.slice(0, max - 1);
+  const at = cut.lastIndexOf(' ');
+  return (at > 80 ? cut.slice(0, at) : cut).replace(/[,;:.\s]+$/, '') + '…';
+}
+
+function leadSentences(text, budget) {
+  const parts = text.match(/[^.!?]+[.!?]+/g) || [text];
+  let out = '';
+  for (const p of parts) {
+    if ((out + p).trim().length > budget) break;
+    out += p;
+  }
+  return out.trim();
+}
+
+function head({ title, description, canonical, extraHead = '', noindex = false }) {
+  const canonicalUrl = canonical ? site.domain + canonical : '';
+  const socialImage = site.domain + '/assets/images/og-image.jpg';
   return `<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
-<link rel="icon" href="/assets/images/tlogo1.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-${css}
-<link rel="canonical" href="${esc(site.domain + canonical)}">
+${noindex ? '<meta name="robots" content="noindex, nofollow">' : '<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">'}
+<meta name="author" content="${esc(site.name)}">
+<link rel="icon" href="/assets/images/tlogo1.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
+<link rel="preconnect" href="https://www.googletagmanager.com">
+<link rel="preload" href="/assets/fonts/dm-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/space-grotesk-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="${CSS_BUNDLE}">
+${canonicalUrl ? `<link rel="canonical" href="${esc(canonicalUrl)}">` : ''}
 <meta property="og:site_name" content="${esc(site.name)}">
 <meta property="og:type" content="website">
+<meta property="og:locale" content="en_IN">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
-<meta property="og:url" content="${esc(site.domain + canonical)}">
-<meta property="og:image" content="${esc(site.domain)}/assets/images/dashboard-preview.png">
+${canonicalUrl ? `<meta property="og:url" content="${esc(canonicalUrl)}">` : ''}
+<meta property="og:image" content="${esc(socialImage)}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${esc(site.name)} — websites, software and marketing for growing businesses">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${esc(title)}">
+<meta name="twitter:description" content="${esc(description)}">
+<meta name="twitter:image" content="${esc(socialImage)}">
 <meta name="theme-color" content="#f7f6f2">
 ${analyticsSnippet()}
 ${extraHead}`;
@@ -122,7 +185,7 @@ function nav(active) {
   const link = (key, href, label) =>
     `<li class="nav-item"><a class="nav-link${active === key ? ' active' : ''}" href="${href}" target="_top">${label}</a></li>`;
   const featured = categoriesData.filter((c) => c.featured && c.thumb).slice(0, 5);
-  const dropdownItems = featured.map((c) => `<li><a class="dropdown-item category-image-card" href="/categories/${c.slug}.html"><img class="category-thumb" src="/assets/images/category-thumbs/${c.thumb}" alt=""><span class="category-card-label"><i class="${c.icon}" aria-hidden="true"></i>${esc(c.name)}</span></a></li>`).join('');
+  const dropdownItems = featured.map((c) => `<li><a class="dropdown-item category-image-card" href="/categories/${c.slug}.html"><img class="category-thumb" src="/assets/images/category-thumbs/${c.thumb.replace(/\.png$/, '')}-nav.jpg" alt="" width="56" height="56" loading="lazy" decoding="async"><span class="category-card-label"><i class="${c.icon}" aria-hidden="true"></i>${esc(c.name)}</span></a></li>`).join('');
   return `<nav class="navbar navbar-expand-lg fixed-top site-nav"><div class="container"><a class="navbar-brand logo-wrap" href="/" aria-label="${esc(site.name)}"><span class="footer-brand-mark"><img src="/assets/images/tlogo1.png" alt="${esc(site.name)}"></span><span class="footer-brand-name">${esc(site.name)}</span></a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="mainNav"><button class="mobile-nav-close" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-label="Close navigation">×</button><ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3">${link('home', '/', 'Home')}${link('about', '/about.html', 'About')}${link('services', '/services.html', 'Services')}<li class="nav-item dropdown"><a class="nav-link dropdown-toggle${active === 'categories' ? ' active' : ''}" href="/categories.html" role="button" aria-expanded="false">Categories</a><ul class="dropdown-menu category-dropdown-menu"><li class="category-dropdown-title">INDUSTRIES WE BUILD FOR</li>${dropdownItems}<li><a class="dropdown-item category-menu-more" href="/categories.html"><span class="category-more-icon"><i class="bi bi-arrow-up-right" aria-hidden="true"></i></span><span class="category-more-copy"><small>EXPLORE MORE</small><strong>Click here to see more categories</strong><em>50 total categories <i class="bi bi-arrow-right" aria-hidden="true"></i></em></span></a></li></ul></li>${link('formats', '/formats.html', 'Formats')}${link('pricing', '/pricing.html', 'Pricing')}${link('work', '/work.html', 'Work')}${link('contact', '/contact.html', 'Contact')}<li class="nav-item"><a class="btn btn-dark rounded-pill nav-cta" href="/contact.html">Start Your Project <i class="bi bi-arrow-right"></i></a></li></ul></div></div></nav>`;
 }
 
@@ -130,16 +193,27 @@ function footer() {
   const policyLinks = [
     ['terms-and-conditions', 'Terms &amp; Conditions'],
     ['privacy-policy', 'Privacy Policy'],
-    ['shipping-policy', 'Shipping Policy'],
+    ['shipping-policy', 'Delivery Policy'],
     ['return-policy', 'Return Policy'],
     ['refund-policy', 'Refund Policy'],
     ['cancellation-policy', 'Cancellation Policy']
   ].map(([slug, label]) => `<a class="footer-policy-link" href="/policies/${slug}.html">${label}</a>`).join('');
-  return `<div class="footer-rainbow-rule" aria-hidden="true"><i></i><i></i><i></i><i></i></div><footer class="site-footer"><div class="container footer-main"><div class="footer-brand"><a class="footer-logo" href="/"><span class="footer-brand-mark"><img src="/assets/images/tlogo1.png" alt="${esc(site.name)}"></span><span class="footer-brand-name">${esc(site.name)}</span></a><p>Modern websites, business software and digital marketing for growing businesses, delivered fast, priced honestly.</p><div class="footer-contact">☎ &nbsp; <a href="tel:${site.phoneHref}" style="color:inherit;text-decoration:none">${site.phone}</a></div><div class="footer-contact">✉ &nbsp; <a href="mailto:${site.email}" style="color:inherit;text-decoration:none">${site.email}</a></div><div class="footer-contact">⚲ &nbsp; ${esc(site.address)}</div><a class="whatsapp-button" href="https://wa.me/${site.whatsapp}" target="_blank" rel="noopener"><i class="bi bi-whatsapp" aria-hidden="true"></i> Chat on WhatsApp</a><div class="footer-social-links"></div></div><div class="footer-links"><div><h6>Terms &amp; Policies</h6>${policyLinks}</div></div><div class="footer-links"><h6>Services</h6><a href="/services.html">Website Design</a><a href="/services.html">Software &amp; CRM</a><a href="/services.html">Digital Marketing</a><a href="/services.html">Brand Identity</a></div><div class="footer-links"><h6>Popular</h6><a href="/services/business-website-design.html">Business Website</a><a href="/services/ecommerce-website-design.html">e-Commerce Website</a><a href="/services/workflow-management-and-crm-software.html">Workflow &amp; CRM Software</a><a href="/services/company-profile-creation.html">Company Profile</a></div><div class="footer-links"><h6>Company</h6><a href="/about.html">About us</a><a href="/work.html">Our work</a><a href="/pricing.html#pricing-faq">FAQ</a><a href="/contact.html">Contact</a></div><div class="newsletter"><div><strong>Tips to grow your business online</strong><span>One short email a month. No spam, unsubscribe anytime.</span></div><form action="/functions/v1/app/api/subscribe" method="post"><input type="email" name="email" placeholder="you@company.com" aria-label="Email address" required><button type="submit">Subscribe</button></form></div><div class="footer-bottom"><span>© 2026 ${esc(site.name)}. All rights reserved.</span><span>You GET What You EXPECT.</span></div></div></footer>`;
+  return `<div class="footer-rainbow-rule" aria-hidden="true"><i></i><i></i><i></i><i></i></div><footer class="site-footer"><div class="container footer-main"><div class="footer-brand"><a class="footer-logo" href="/"><span class="footer-brand-mark"><img src="/assets/images/tlogo1.png" alt="${esc(site.name)}"></span><span class="footer-brand-name">${esc(site.name)}</span></a><p>Modern websites, business software and digital marketing for growing businesses, delivered fast, priced honestly.</p><div class="footer-contact">☎ &nbsp; <a href="tel:${site.phoneHref}" style="color:inherit;text-decoration:none">${site.phone}</a></div><div class="footer-contact">✉ &nbsp; <a href="mailto:${site.email}" style="color:inherit;text-decoration:none">${site.email}</a></div><div class="footer-contact">⚲ &nbsp; ${esc(site.address)}</div>${site.gstin ? `<div class="footer-contact">GSTIN &nbsp; <span>${esc(site.gstin)}</span></div>` : ''}<a class="whatsapp-button" href="https://wa.me/${site.whatsapp}" target="_blank" rel="noopener"><i class="bi bi-whatsapp" aria-hidden="true"></i> Chat on WhatsApp</a><div class="footer-social-links"></div></div><div class="footer-links"><div><h6>Terms &amp; Policies</h6>${policyLinks}</div></div><div class="footer-links"><h6>Services</h6><a href="/services.html">Website Design</a><a href="/services.html">Software &amp; CRM</a><a href="/services.html">Digital Marketing</a><a href="/services.html">Brand Identity</a></div><div class="footer-links"><h6>Popular</h6><a href="/services/business-website-design.html">Business Website</a><a href="/services/ecommerce-website-design.html">e-Commerce Website</a><a href="/services/workflow-management-and-crm-software.html">Workflow &amp; CRM Software</a><a href="/services/company-profile-creation.html">Company Profile</a></div><div class="footer-links"><h6>Company</h6><a href="/about.html">About us</a><a href="/work.html">Our work</a><a href="/pricing.html#pricing-faq">FAQ</a><a href="/contact.html">Contact</a></div><div class="newsletter"><div><strong>Tips to grow your business online</strong><span>One short email a month. No spam, unsubscribe anytime.</span></div><form action="/functions/v1/app/api/subscribe" method="post"><input type="email" name="email" placeholder="you@company.com" aria-label="Email address" required><button type="submit">Subscribe</button></form></div><div class="footer-bottom"><span>© 2026 ${esc(site.name)}. All rights reserved.</span><span>You GET What You EXPECT.</span></div></div></footer>`;
 }
 
-function shell({ page, title, description, canonical, bodyClass = '', mainClass = '', extraHead = '', content, extraScripts = '' }) {
-  return `<!DOCTYPE html><html lang="en"><head>${head({ title, description, canonical, extraHead })}</head><body class="${esc(bodyClass)}">${nav(page)}<main${mainClass ? ` class="${esc(mainClass)}"` : ''}>${content}</main>${footer()}<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script><script src="/assets/js/script.js?v=16"></script>${extraScripts}<script src="/assets/js/site.js?v=2"></script></body></html>`;
+function labelTestimonials(html) {
+  return html.replace(/<article(\s+class="testimonial-card")?\s*>([\s\S]*?)<\/article>/g, (m, cls, body) => {
+    const isBareTestimonial = !cls && /^\s*<b>★/.test(body);
+    if (!cls && !isBareTestimonial) return m;
+    const name = (body.match(/<strong>([^<]+)<\/strong>/) || [])[1];
+    const label = name ? `Testimonial from ${name.replace(/"/g, '&quot;')}` : 'Client testimonial';
+    return `<article${cls || ''} aria-label="${label}">${body}</article>`;
+  });
+}
+
+function shell({ page, title, description, canonical, bodyClass = '', mainClass = '', extraHead = '', content, extraScripts = '', noindex = false }) {
+  content = labelTestimonials(content);
+  return `<!DOCTYPE html><html lang="en-IN"><head>${head({ title, description, canonical, extraHead, noindex })}</head><body class="${esc(bodyClass)}"><a class="skip-link" href="#main">Skip to main content</a>${nav(page)}<main id="main"${mainClass ? ` class="${esc(mainClass)}"` : ''}>${content}</main>${footer()}<script defer src="/assets/vendor/bootstrap.bundle.min.js"></script><script defer src="${JS_BUNDLE}"></script>${extraScripts}</body></html>`;
 }
 
 function extractMain(html) {
@@ -200,6 +274,11 @@ function fixLinks(html) {
   out = out.replace(/(href|src)="assets\//g, '$1="/assets/');
   out = out.replace(/srcset="assets\//g, 'srcset="/assets/');
   out = out.replace(/(['"(])assets\/images\//g, '$1/assets/images/');
+  out = out.replace(/(\/assets\/images\/category-thumbs\/[^"?\s]+)\.png/g, '$1.jpg');
+  out = out.replace(/(\/assets\/images\/dashboard-(?:preview|proof))\.png/g, '$1.jpg');
+  out = out.replace(/(\/assets\/uploads\/page-content\/[^"?\s]+)\.png/g, '$1.jpg');
+  out = out.replace(/(\/assets\/uploads\/website-designs\/[^"?\s]+)\.png/g, '$1.jpg');
+  out = out.replace(/<img class="(dashboard-[^"]*|category-thumb)" /g, '<img class="$1" loading="lazy" decoding="async" ');
   out = out.replace(/\sdata-no-clean-url="true"/g, '');
   out = out.replace(/contactus\.php\?service=/g, '/contact.html?service=');
   return out;
@@ -226,8 +305,14 @@ const localBusinessLd = {
     addressCountry: 'IN'
   },
   geo: { '@type': 'GeoCoordinates', latitude: site.geo.lat, longitude: site.geo.lng },
+  taxID: site.gstin || undefined,
   openingHours: 'Mo-Sa 09:30-19:00',
-  priceRange: '₹₹'
+  priceRange: '₹₹',
+  currenciesAccepted: 'INR',
+  paymentAccepted: 'UPI, Bank transfer, Cash',
+  logo: site.domain + '/assets/images/tlogo1.png',
+  image: site.domain + '/assets/images/og-image.jpg',
+  areaServed: { '@type': 'City', name: 'Bengaluru' }
 };
 const ldScript = (obj) => `<script type="application/ld+json">${JSON.stringify(obj)}</script>`;
 const crumbsLd = (items) => ldScript({
@@ -240,20 +325,42 @@ const crumbsLd = (items) => ldScript({
     item: site.domain + item.url
   }))
 });
+const organizationLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: site.name,
+  url: site.domain,
+  logo: site.domain + '/assets/images/tlogo1.png',
+  image: site.domain + '/assets/images/og-image.jpg',
+  email: site.email,
+  telephone: site.phoneHref,
+  taxID: site.gstin || undefined,
+  address: localBusinessLd.address
+};
+const websiteLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: site.name,
+  url: site.domain,
+  inLanguage: 'en-IN',
+  publisher: { '@type': 'Organization', name: site.name, url: site.domain, logo: site.domain + '/assets/images/tlogo1.png' }
+};
 
 /* ------------------------------------------------------------------ */
 /* 1. Home                                                             */
 /* ------------------------------------------------------------------ */
 
 function buildHome() {
-  const content = fixLinks(extractMain(readRaw('home.html')));
+  let content = fixLinks(extractMain(readRaw('home.html')));
+  content = removeScriptsContaining(content, ['clean-urls', 'unpkg.com/react', 'home-react-widget', 'bootstrap.bundle.min.js', 'assets/js/script.js']);
+  content = content.replace('delivered in 24 hours', 'with a fixed-price quote in 24 hours');
   write('index.html', shell({
     page: 'home',
     title: `${site.name} — Websites, software & marketing`,
     description: site.description,
     canonical: '/',
     bodyClass: 'page-home',
-    extraHead: ldScript(localBusinessLd),
+    extraHead: ldScript(localBusinessLd) + ldScript(organizationLd) + ldScript(websiteLd),
     content
   }));
 }
@@ -316,7 +423,7 @@ function buildServices() {
 function categoryCard(c, index) {
   const [a, b] = tintFor(index);
   const art = c.thumb
-    ? `<img src="/assets/images/category-thumbs/${c.thumb}" alt="${esc(c.name)}">`
+    ? `<img src="/assets/images/category-thumbs/${c.thumb.replace(/\.png$/, '.jpg')}" alt="${esc(c.name)}" loading="lazy" decoding="async">`
     : `<span class="category-tile-art" style="--tile-a:${a};--tile-b:${b}"><i class="${c.icon}"></i><b>${esc(c.name)}</b></span>`;
   return `<a class="all-category-card" data-category-name="${esc(c.name.toLowerCase())}" href="/categories/${c.slug}.html">${art}<span class="all-category-card-overlay"></span><span class="all-category-card-content"><strong>${esc(c.name)}</strong><small>View category <i class="bi bi-arrow-up-right" aria-hidden="true"></i></small></span></a>`;
 }
@@ -351,10 +458,10 @@ function formatCard({ name, price, desc, image, category, tintIndex, kind, hidde
   const [a, b] = tintFor(tintIndex);
   const cat = categoryOf(category);
   const art = image
-    ? `<img class="website-format-thumb" src="/assets/uploads/${image}" alt="${esc(name)} preview" loading="lazy">`
+    ? `<img class="website-format-thumb" src="/assets/uploads/${image}" alt="${esc(name)} preview" loading="lazy" decoding="async">`
     : `<span class="format-art" style="position:absolute;inset:0;background:linear-gradient(135deg,${a},${b})"><i class="${cat ? cat.icon : 'bi bi-window'}"></i><span>${esc(cat ? cat.name : 'Website')}</span></span>`;
   const priceLabel = price ? inr(price) : 'Custom quote';
-  return `<article class="website-format-card" data-format-category="${category}" data-format-kind="${kind || 'template'}"${hidden ? ' hidden' : ''}><div class="website-format-preview">${art}</div><div class="website-format-body"><div class="website-format-category">${esc(cat ? cat.name : '')}</div><h2>${esc(name)}</h2><p><span class="format-description-primary">${esc(desc)}</span></p><div class="website-format-actions"><span class="format-price">${priceLabel}</span><a class="website-format-use-link" href="/contact.html?service=${encodeURIComponent(cat ? cat.name : 'Websites')}&amp;plan=${encodeURIComponent(name)}&amp;category=${category}">Choose this format <i class="bi bi-arrow-right"></i></a></div></div></article>`;
+  return `<article class="website-format-card" data-format-category="${category}" data-format-kind="${kind || 'template'}"${hidden ? ' hidden' : ''}><div class="website-format-preview">${art}</div><div class="website-format-body"><div class="website-format-category">${esc(cat ? cat.name : '')}</div><h2>${esc(name)}</h2><p><span class="format-description-primary">${esc(desc)}</span></p><div class="website-format-actions"><span class="format-price">${priceLabel}</span></div></div></article>`;
 }
 
 function buildFormats() {
@@ -429,8 +536,8 @@ function buildFormats() {
 /* ------------------------------------------------------------------ */
 
 function pricingWebsiteCard(s) {
-  const image = s.image ? `/assets/uploads/${s.image}` : '/assets/images/dashboard-preview.png';
-  return `<article class="pricing-website-card" data-detail-url="/services/${s.slug}.html" tabindex="0" role="link" aria-label="View ${esc(s.name)} details"><img src="${image}" alt="${esc(s.name)} preview" loading="lazy" onerror="this.onerror=null;this.src='/assets/images/dashboard-preview.png'"><div class="pricing-website-card-body"><h3>${esc(s.name)}</h3><div><strong>${esc(s.priceLabel)}</strong><a href="/services/${s.slug}.html">View plans</a></div></div></article>`;
+  const image = s.image ? `/assets/uploads/${s.image}` : '/assets/images/dashboard-preview.jpg';
+  return `<article class="pricing-website-card" data-detail-url="/services/${s.slug}.html" tabindex="0" role="link" aria-label="View ${esc(s.name)} details"><img src="${image}" alt="${esc(s.name)} preview" loading="lazy" decoding="async" data-fallback="/assets/images/dashboard-preview.jpg"><div class="pricing-website-card-body"><h3>${esc(s.name)}</h3><div><strong>${esc(s.priceLabel)}</strong><a href="/services/${s.slug}.html">View plans</a></div></div></article>`;
 }
 
 function pillRows(features) {
@@ -473,18 +580,30 @@ function completePanelInner() {
   return `<div class="complete-plan-card"><div class="complete-plan-copy"><span class="best-value"><i class="bi bi-stars best-value-icon" aria-hidden="true"></i> Best value</span><h2>Complete Business Online Solution</h2><p>Everything your business needs online in one subscription. Choose Quarterly (3 months) or Annual (12 months).</p><div class="plan-features">${groupOf('complete').features.map((f) => `<span><i class="bi bi-check-lg" aria-hidden="true"></i>${esc(f)}</span>`).join('')}</div></div><div class="plan-price"><small>STARTING FROM</small><strong>Rs. 3,999</strong><span>Quarterly ₹3,999 · Annual ₹9,999</span><a href="/contact.html?service=complete-business-online-solutions">Get started</a></div></div>`;
 }
 
+function paymentBlock() {
+  const p = site.payment || {};
+  if (!p.upiId && !p.accountNumber) return '';
+  const qr = p.upiId && fs.existsSync(path.join(SRC, 'assets/images/upi-qr.png'))
+    ? `<img class="payment-qr" src="/assets/images/upi-qr.png" alt="UPI QR code to pay ${esc(site.name)}" width="220" height="220" loading="lazy">`
+    : '';
+  const upi = p.upiId ? `<div class="payment-row"><span>UPI ID</span><strong>${esc(p.upiId)}</strong></div>` : '';
+  const bank = p.accountNumber ? `<div class="payment-row"><span>Account name</span><strong>${esc(p.accountName)}</strong></div><div class="payment-row"><span>Account number</span><strong>${esc(p.accountNumber)}</strong></div><div class="payment-row"><span>IFSC</span><strong>${esc(p.ifsc)}</strong></div><div class="payment-row"><span>Bank</span><strong>${esc(p.bank)}</strong></div>` : '';
+  return `<section class="payment-section"><div class="container"><div class="payment-card"><div class="payment-copy"><div class="eyebrow">HOW TO PAY</div><h2>Pay by UPI or bank transfer</h2><p>Pay only after your fixed-price quote is approved. Scan the UPI QR or use the bank details below, then send the payment screenshot on WhatsApp with your invoice number.</p>${upi}${bank}<div class="payment-note">GSTIN ${esc(site.gstin)} · Invoices are issued for every payment.</div></div>${qr ? `<div class="payment-qr-wrap"><span>Scan to pay via UPI</span>${qr}</div>` : ''}</div></div></section>`;
+}
+
 function buildPricing() {
   let content = fixLinks(extractMain(readRaw('pricing.html')));
+  content = content.replace(/Branding starts at Rs\. 1,000/g, 'Branding starts at Rs. 500');
 
   const websites = services.filter((s) => s.group === 'websites').map(pricingWebsiteCard).join('');
   const branding = services.filter((s) => s.group === 'branding').map(servicePriceCard).join('');
   const marketing = services.filter((s) => s.group === 'marketing').map(servicePriceCard).join('');
 
-  const section = `<section class="service-pricing"><div class="container">${tabs()}${panel({ key: 'websites', intro: groupOf('websites').intro, inner: `<div class="pricing-website-grid">${websites}</div>`, hidden: false })}${panel({ key: 'software', intro: groupOf('software').intro, inner: `<div class="service-price-grid">${softwarePanelCards()}</div>`, hidden: true })}${panel({ key: 'marketing', intro: groupOf('marketing').intro, inner: `<div class="service-price-grid">${marketing}</div>`, hidden: true })}${panel({ key: 'branding', intro: groupOf('branding').intro, inner: `<div class="service-price-grid">${branding}</div>`, hidden: true })}${panel({ key: 'complete', intro: groupOf('complete').intro, inner: completePanelInner(), hidden: true })}</div></section>`;
+  const section = `<section class="service-pricing"><span id="websites" class="pricing-anchor" aria-hidden="true"></span><span id="software" class="pricing-anchor" aria-hidden="true"></span><span id="marketing" class="pricing-anchor" aria-hidden="true"></span><span id="branding" class="pricing-anchor" aria-hidden="true"></span><span id="complete" class="pricing-anchor" aria-hidden="true"></span><div class="container">${tabs()}${panel({ key: 'websites', intro: groupOf('websites').intro, inner: `<div class="pricing-website-grid">${websites}</div>`, hidden: false })}${panel({ key: 'software', intro: groupOf('software').intro, inner: `<div class="service-price-grid">${softwarePanelCards()}</div>`, hidden: true })}${panel({ key: 'marketing', intro: groupOf('marketing').intro, inner: `<div class="service-price-grid">${marketing}</div>`, hidden: true })}${panel({ key: 'branding', intro: groupOf('branding').intro, inner: `<div class="service-price-grid">${branding}</div>`, hidden: true })}${panel({ key: 'complete', intro: groupOf('complete').intro, inner: completePanelInner(), hidden: true })}</div></section>`;
 
   const spStart = content.indexOf('<section class="service-pricing">');
   const spEnd = content.indexOf('</section>', spStart) + '</section>'.length;
-  content = content.slice(0, spStart) + section + content.slice(spEnd);
+  content = content.slice(0, spStart) + section + paymentBlock() + content.slice(spEnd);
 
   const cpStart = content.indexOf('<section class="complete-plan">');
   if (cpStart !== -1) {
@@ -494,7 +613,7 @@ function buildPricing() {
 
   write('pricing.html', shell({
     page: 'pricing',
-    title: `Pricing — websites, software, branding & marketing — ${site.name}`,
+    title: pageTitle('Pricing — websites, software, branding & marketing'),
     description: 'Transparent prices: business websites ₹5,000–₹10,000, e-commerce ₹20,000–₹30,000, CRM from ₹2,000, branding from ₹500, marketing from ₹800.',
     canonical: '/pricing.html',
     bodyClass: 'page-pricing',
@@ -507,8 +626,7 @@ function buildPricing() {
         { '@type': 'Question', name: 'Do I own the code, domain and data?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. Your code, domain and data remain yours.' } }
       ]
     }),
-    content,
-    extraScripts: '<script src="/assets/js/pricing-services.js?v=4"></script>'
+    content
   }));
 }
 
@@ -534,7 +652,7 @@ function buildWork() {
 
 const SERVICE_OPTIONS = groups.map((g) => `<optgroup label="${esc(g.label)}">${services.filter((s) => s.group === g.key).map((s) => `<option value="${esc(s.name)}">${esc(s.name)} — ${esc(s.priceLabel)}</option>`).join('')}</optgroup>`).join('');
 
-const CONTACT_FORM = `<div class="contact-form-card"><form data-inquiry-form novalidate><div class="contact-form-grid"><div class="form-field"><label for="name">Name</label><input id="name" name="name" placeholder="Your name" autocomplete="name" required></div><div class="form-field"><label for="phone">Phone number</label><input id="phone" name="phone" type="tel" inputmode="numeric" placeholder="10-digit mobile number" autocomplete="tel" required></div><div class="form-field"><label for="email">Email (optional)</label><input id="email" name="email" type="email" placeholder="you@company.com" autocomplete="email"></div><div class="form-field"><label for="service">Service</label><select id="service" name="service"><option value="">Choose a service</option>${SERVICE_OPTIONS}</select></div><div class="form-field full-field"><label for="message">Tell us about your project</label><textarea id="message" name="message" rows="3" placeholder="Tell us a little about your project..."></textarea></div><input type="text" name="company_website" class="nexora-hp-field" tabindex="-1" autocomplete="off" aria-hidden="true"><input type="hidden" name="started" value=""><button type="submit">Send enquiry</button></div><p class="nexora-form-note">We reply within one working day. Prefer to talk? Call <a href="tel:${site.phoneHref}">${site.phone}</a> or <a href="https://wa.me/${site.whatsapp}" target="_blank" rel="noopener">WhatsApp us</a>.</p><p class="nexora-form-error" hidden></p></form><div class="nexora-form-success" data-form-success hidden><h3>Thank you! Your enquiry is in.</h3><p>We will call you back within one working day. Want a faster reply? Send the same details on WhatsApp.</p><div class="nexora-btn-row"><a class="nexora-btn nexora-btn-wa" data-whatsapp-fallback href="https://wa.me/${site.whatsapp}" target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i> Send on WhatsApp</a><a class="nexora-btn nexora-btn-outline" href="/work.html">See our work</a></div></div></div>`;
+const CONTACT_FORM = `<div class="contact-form-card"><form data-inquiry-form novalidate><div class="contact-form-grid"><div class="form-field"><label for="name">Name</label><input id="name" name="name" placeholder="Your name" autocomplete="name" required></div><div class="form-field"><label for="phone">Phone number</label><input id="phone" name="phone" type="tel" inputmode="tel" placeholder="Phone with country code, e.g. +91 98805 22522" autocomplete="tel" required></div><div class="form-field"><label for="email">Email (optional)</label><input id="email" name="email" type="email" placeholder="you@company.com" autocomplete="email"></div><div class="form-field"><label for="service">Service</label><select id="service" name="service"><option value="">Choose a service</option>${SERVICE_OPTIONS}</select></div><div class="form-field full-field"><label for="message">Tell us about your project</label><textarea id="message" name="message" rows="3" placeholder="Tell us a little about your project..."></textarea></div><div class="form-field full-field form-consent"><label for="consent"><input id="consent" type="checkbox" name="consent" required> I agree to the <a href="/policies/privacy-policy.html">Privacy Policy</a> and consent to being contacted about my enquiry.</label></div><input type="text" name="company_website" class="nexora-hp-field" tabindex="-1" autocomplete="off" aria-hidden="true"><input type="hidden" name="started" value=""><button type="submit">Send enquiry</button></div><p class="nexora-form-note">We reply within one working day. Prefer to talk? Call <a href="tel:${site.phoneHref}">${site.phone}</a> or <a href="https://wa.me/${site.whatsapp}" target="_blank" rel="noopener">WhatsApp us</a>.</p><p class="nexora-form-error" hidden></p></form><div class="nexora-form-success" data-form-success hidden><h3>Thank you! Your enquiry is in.</h3><p>We will call you back within one working day. Want a faster reply? Send the same details on WhatsApp.</p><div class="nexora-btn-row"><a class="nexora-btn nexora-btn-wa" data-whatsapp-fallback href="https://wa.me/${site.whatsapp}" target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i> Send on WhatsApp</a><a class="nexora-btn nexora-btn-outline" href="/work.html">See our work</a></div></div></div>`;
 
 function buildContact() {
   let content = fixLinks(extractMain(readRaw('contact.html')));
@@ -542,7 +660,7 @@ function buildContact() {
   const end = content.indexOf('</form></div>', start);
   if (start === -1 || end === -1) throw new Error('contact form not found');
   content = content.slice(0, start) + CONTACT_FORM + content.slice(end + '</form></div>'.length);
-  content = content.replace(/<strong>0000000000<\/strong>/g, `<strong><a href="https://wa.me/${site.whatsapp}" target="_blank" rel="noopener" style="color:inherit">${site.phone}</a></strong>`);
+    content = content.replace(/<strong>0000000000<\/strong>/g, `<strong><a href="https://wa.me/${site.whatsapp}" target="_blank" rel="noopener" style="color:inherit">${site.phone}</a></strong>`);
   content = content.replace(/<strong>8880522522<\/strong>/g, `<strong><a href="tel:${site.phoneHref}" style="color:inherit">${site.phone}</a></strong>`);
   content = content.replace(/<strong>cs@nexorasoftwares\.com<\/strong>/g, `<strong><a href="mailto:${site.email}" style="color:inherit">${site.email}</a></strong>`);
   content = removeScriptsContaining(content, ['params.get("quote")']);
@@ -595,17 +713,14 @@ function serviceDetailPage(s) {
   const group = groupOf(s.group);
   const visual = GROUP_VISUALS[s.group];
   const related = services.filter((x) => x.group === s.group && x.slug !== s.slug).slice(0, 3);
-  const options = s.options && s.options.length
-    ? `<div class="service-option-grid">${s.options.map((o) => `<div class="service-option-card"><strong>${esc(o.price)}</strong><b>${esc(o.label)}</b><small>${esc(o.note)}</small></div>`).join('')}</div>`
-    : '';
   const features = `<ul class="service-detail-features">${s.features.map((f) => `<li><i class="bi bi-check2" aria-hidden="true"></i>${esc(f)}</li>`).join('')}</ul>`;
   const faq = GROUP_FAQ[s.group] || [];
   const relatedCards = related.map((r) => `<div class="col-md-4"><a class="service-offer-card" href="/services/${r.slug}.html" style="display:block;text-decoration:none;color:inherit"><div class="service-offer-top"><i class="${visual.icon} ${visual.color}"></i><strong>${esc(r.priceLabel)}</strong></div><h3>${esc(r.name)}</h3><p class="service-offer-description">${esc(r.blurb)}</p></a></div>`).join('');
 
   const content = `
-<section class="service-detail-hero"><div class="container"><div class="nexora-breadcrumb"><a href="/">Home</a><i class="bi bi-chevron-right"></i><a href="/services.html">Services</a><i class="bi bi-chevron-right"></i><span>${esc(s.name)}</span></div><span class="service-detail-badge"><i class="${group.icon}" aria-hidden="true"></i> ${esc(group.label)}</span><h1>${esc(s.name)}</h1><p>${esc(s.blurb)}</p><div class="service-detail-meta"><span class="service-detail-price">${esc(s.priceLabel)}</span>${s.struckPrice ? `<span class="service-detail-strike">${esc(s.struckPrice)}</span>` : ''}<a class="nexora-btn nexora-btn-dark" href="/contact.html?service=${encodeURIComponent(s.name)}">Get a free quote <i class="bi bi-arrow-right"></i></a></div></div></section>
-<section class="service-detail-section"><div class="container service-detail-grid"><div class="service-detail-main"><div class="service-detail-block"><h2>What's included</h2>${features}</div>${options ? `<div class="service-detail-block"><h2>Choose your plan</h2>${options}</div>` : ''}<div class="service-detail-block"><h2>How we deliver</h2><ol class="service-steps"><li><strong>Free consultation</strong><span>Tell us about your business and goals. We recommend the right plan and a fixed price.</span></li><li><strong>Design &amp; approval</strong><span>You review the first design and we refine it until it feels right.</span></li><li><strong>Build &amp; test</strong><span>We build, test on mobile and desktop, and wire up enquiry forms and WhatsApp.</span></li><li><strong>Launch &amp; support</strong><span>We go live, hand over everything, and stay available for support.</span></li></ol></div><div class="service-detail-block"><h2>Frequently asked questions</h2>${faq.map(([q, a]) => `<details style="padding:16px 0;border-bottom:1px solid var(--line)"><summary style="cursor:pointer;font-weight:600">${esc(q)}</summary><p style="margin:10px 0 0;color:var(--muted)">${esc(a)}</p></details>`).join('')}</div></div>
-<aside class="service-detail-aside"><small>Starting price</small><strong>${esc(s.priceLabel)}</strong>${s.struckPrice ? `<small style="text-transform:none;font-weight:500;letter-spacing:0;color:var(--muted);text-decoration:line-through">${esc(s.struckPrice)} list price</small>` : ''}${s.options && s.options.length > 1 ? `<ul>${s.options.map((o) => `<li><span>${esc(o.label)}</span><b>${esc(o.price)}</b></li>`).join('')}</ul>` : '<div style="height:12px"></div>'}<a class="nexora-btn nexora-btn-dark" href="/contact.html?service=${encodeURIComponent(s.name)}">Get a free quote</a><a class="nexora-btn nexora-btn-wa" href="https://wa.me/${site.whatsapp}?text=${encodeURIComponent('Hi Nexora, I am interested in ' + s.name + '.')}" target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i> WhatsApp us</a><a class="nexora-btn nexora-btn-outline" href="tel:${site.phoneHref}"><i class="bi bi-telephone"></i> Call ${site.phone}</a><div class="aside-help">Fixed-price quote in one working day. No commitment.</div></aside></div></section>
+<section class="service-detail-hero"><div class="container service-detail-hero-grid"><div class="service-detail-hero-copy"><div class="nexora-breadcrumb"><a href="/">Home</a><i class="bi bi-chevron-right"></i><a href="/services.html">Services</a><i class="bi bi-chevron-right"></i><span>${esc(s.name)}</span></div><span class="service-detail-badge"><i class="${group.icon}" aria-hidden="true"></i> ${esc(group.label)}</span><h1>${esc(s.name)}</h1><p>${esc(s.blurb)}</p><div class="service-detail-meta"><a class="nexora-btn nexora-btn-dark" href="/contact.html?service=${encodeURIComponent(s.name)}">Get a free quote <i class="bi bi-arrow-right"></i></a><span style="color:var(--muted);font-size:14px">Free consultation · fixed price</span></div></div><div class="service-detail-hero-card"><small>STARTING AT</small><strong>${esc(s.priceLabel)}</strong>${s.options && s.options.length ? `<ul>${s.options.map((o) => `<li><span>${esc(o.label)}<em>${esc(o.note)}</em></span><b>${esc(o.price)}</b></li>`).join('')}</ul>` : `<ul>${s.features.slice(0, 3).map((f) => `<li><span>${esc(f)}</span></li>`).join('')}</ul>`}<a class="nexora-btn nexora-btn-dark" href="/contact.html?service=${encodeURIComponent(s.name)}">Get a free quote</a><div class="hero-card-note"><i class="bi bi-shield-check" aria-hidden="true"></i> Fixed price, no surprises</div></div></div></section>
+<section class="service-detail-section"><div class="container service-detail-grid"><div class="service-detail-main"><div class="service-detail-block"><h2>What's included</h2>${features}</div><div class="service-detail-block"><h2>How we deliver</h2><ol class="service-steps"><li><strong>Free consultation</strong><span>Tell us about your business and goals. We recommend the right plan and a fixed price.</span></li><li><strong>Design &amp; approval</strong><span>You review the first design and we refine it until it feels right.</span></li><li><strong>Build &amp; test</strong><span>We build, test on mobile and desktop, and wire up enquiry forms and WhatsApp.</span></li><li><strong>Launch &amp; support</strong><span>We go live, hand over everything, and stay available for support.</span></li></ol></div><div class="service-detail-block"><h2>Frequently asked questions</h2>${faq.map(([q, a]) => `<details style="padding:16px 0;border-bottom:1px solid var(--line)"><summary style="cursor:pointer;font-weight:600">${esc(q)}</summary><p style="margin:10px 0 0;color:var(--muted)">${esc(a)}</p></details>`).join('')}</div></div>
+<aside class="service-detail-aside"><small>Start in one working day</small><strong>Fixed price, no surprises</strong>${s.struckPrice ? `<small style="text-transform:none;font-weight:500;letter-spacing:0;color:var(--muted);text-decoration:line-through">${esc(s.struckPrice)} list price</small>` : ''}<p style="margin:14px 0 4px;color:var(--muted)">Tell us about your project and get a detailed, fixed-price quote within one working day.</p><a class="nexora-btn nexora-btn-dark" href="/contact.html?service=${encodeURIComponent(s.name)}">Get a free quote</a><a class="nexora-btn nexora-btn-wa" href="https://wa.me/${site.whatsapp}?text=${encodeURIComponent('Hi Nexora, I am interested in ' + s.name + '.')}" target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i> WhatsApp us</a><a class="nexora-btn nexora-btn-outline" href="tel:${site.phoneHref}"><i class="bi bi-telephone"></i> Call ${site.phone}</a><div class="aside-help">No commitment. You keep full ownership of code, domain and data.</div></aside></div></section>
 ${related.length ? `<section class="service-detail-section" style="padding-top:0"><div class="container"><div class="eyebrow">More ${esc(group.label.toLowerCase())}</div><h2 style="margin:8px 0 22px;font:600 26px 'Space Grotesk',sans-serif">Related services</h2><div class="row g-4">${relatedCards}</div></div></section>` : ''}
 <section class="service-detail-cta"><div class="container"><div class="service-detail-cta-inner"><div><h2>Ready to start your ${esc(s.name.toLowerCase())}?</h2><p>Describe your idea and get a detailed, fixed-price quote within one working day.</p></div><div class="nexora-btn-row"><a class="nexora-btn nexora-btn-lime" href="/contact.html?service=${encodeURIComponent(s.name)}">Get a free quote <i class="bi bi-arrow-right"></i></a><a class="nexora-btn nexora-btn-outline" style="background:#fff" href="/pricing.html#${s.group}">See all prices</a></div></div></div></section>`;
 
@@ -614,28 +729,46 @@ ${related.length ? `<section class="service-detail-section" style="padding-top:0
 
 function buildServicePages() {
   services.forEach((s) => {
-    const group = groupOf(s.group);
+    const path = `/services/${s.slug}.html`;
+    const faq = GROUP_FAQ[s.group] || [];
     const ld = ldScript({
       '@context': 'https://schema.org',
       '@type': 'Service',
       name: s.name,
       serviceType: s.name,
       description: s.blurb,
-      areaServed: 'IN',
-      provider: { '@type': 'LocalBusiness', name: site.name, telephone: site.phoneHref, url: site.domain },
-      offers: { '@type': 'Offer', priceCurrency: 'INR', price: String(s.priceFrom), url: site.domain + '/services/' + s.slug + '.html' }
+      url: site.domain + path,
+      areaServed: { '@type': 'City', name: 'Bengaluru' },
+      provider: { '@type': 'LocalBusiness', name: site.name, telephone: site.phoneHref, url: site.domain, priceRange: '₹₹' },
+      offers: {
+        '@type': 'Offer',
+        priceCurrency: 'INR',
+        price: String(s.priceFrom),
+        availability: 'https://schema.org/InStock',
+        url: site.domain + path,
+        seller: { '@type': 'LocalBusiness', name: site.name, url: site.domain }
+      }
     });
+    const faqLd = faq.length ? ldScript({
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } }))
+    }) : '';
     write(`services/${s.slug}.html`, shell({
       page: 'services',
-      title: `${s.name} — ${s.priceLabel} — ${site.name}`,
-      description: `${s.blurb} ${s.priceLabel}. Get a free fixed-price quote within one working day.`,
-      canonical: `/services/${s.slug}.html`,
+      title: pageTitle(s.name.length + s.priceLabel.length + 3 <= 40 ? `${s.name} — ${s.priceLabel}` : s.name),
+      description: (() => {
+        const base = `${s.blurb} ${s.priceLabel}.`;
+        const quote = 'Get a free fixed-price quote within one working day.';
+        return (base + ' ' + quote).length <= 158 ? `${base} ${quote}` : clipDesc(base, 158);
+      })(),
+      canonical: path,
       bodyClass: `page-service page-service-${s.group}`,
       mainClass: 'service-detail-page',
-      extraHead: ld + crumbsLd([
+      extraHead: ld + faqLd + crumbsLd([
         { name: 'Home', url: '/' },
         { name: 'Services', url: '/services.html' },
-        { name: s.name, url: '/services/' + s.slug + '.html' }
+        { name: s.name, url: path }
       ]),
       content: serviceDetailPage(s)
     }));
@@ -653,7 +786,7 @@ function categoryServiceCard(num, icon, price, title, desc, href) {
 function categoryPage(c, index) {
   const [a, b] = tintFor(index);
   const visual = c.thumb
-    ? `<img src="/assets/images/category-thumbs/${c.thumb}" alt="${esc(c.name)}">`
+    ? `<img src="/assets/images/category-thumbs/${c.thumb.replace(/\.png$/, '.jpg')}" alt="${esc(c.name)}" decoding="async">`
     : `<span class="category-tile-art" style="--tile-a:${a};--tile-b:${b}"><i class="${c.icon}"></i><b>${esc(c.name)}</b></span>`;
   const question = `I am interested in a website and digital presence for my ${c.name.toLowerCase()} business.`;
   const content = `
@@ -667,8 +800,11 @@ function buildCategoryPages() {
   categoriesData.forEach((c, index) => {
     write(`categories/${c.slug}.html`, shell({
       page: 'categories',
-      title: `${c.name} websites, software & marketing — ${site.name}`,
-      description: `${c.intro.split('. ').slice(0, 2).join('. ')} Prices from ₹5,000.`,
+      title: pageTitle(`${c.name} websites & software`),
+      description: `${(() => {
+        const lead = leadSentences(c.intro, 132);
+        return lead.length >= 110 ? lead : clipDesc(c.intro, 130);
+      })()} Prices from ₹5,000.`,
       canonical: `/categories/${c.slug}.html`,
       bodyClass: 'page-all_categories page-category-detail',
       mainClass: 'category-detail-page',
@@ -689,11 +825,20 @@ function buildCategoryPages() {
 const POLICIES = [
   ['terms-and-conditions', 'Terms & Conditions'],
   ['privacy-policy', 'Privacy Policy'],
-  ['shipping-policy', 'Shipping Policy'],
+  ['shipping-policy', 'Delivery Policy'],
   ['return-policy', 'Return Policy'],
   ['refund-policy', 'Refund Policy'],
   ['cancellation-policy', 'Cancellation Policy']
 ];
+
+const POLICY_META = {
+  'terms-and-conditions': 'The terms that apply when you engage Nexora Softwares for websites, software, branding or marketing — scope, payments and ownership.',
+  'privacy-policy': 'How Nexora Softwares collects, uses and protects your personal data when you enquire, subscribe or browse this website.',
+  'shipping-policy': 'How Nexora Softwares delivers websites, software, designs and marketing services — timelines, handover and hosting setup.',
+  'return-policy': 'What our return policy covers for digital services at Nexora Softwares, and how to raise a return request.',
+  'refund-policy': 'When refunds apply at Nexora Softwares, how they are processed, and the timelines you can expect.',
+  'cancellation-policy': 'How to cancel or pause a project at Nexora Softwares, and what happens to work already completed or paid for.'
+};
 
 function buildPolicies() {
   POLICIES.forEach(([slug, title]) => {
@@ -713,10 +858,15 @@ function buildPolicies() {
     write(`policies/${slug}.html`, shell({
       page: 'policies',
       title: `${title} — ${site.name}`,
-      description: `${title} for ${site.name}. Read our policies before engaging our website, software, branding or marketing services.`,
+      description: POLICY_META[slug],
       canonical: `/policies/${slug}.html`,
       bodyClass: 'page-policy',
       mainClass: 'page-policy',
+      extraHead: crumbsLd([
+        { name: 'Home', url: '/' },
+        { name: 'Policies', url: '/policies/terms-and-conditions.html' },
+        { name: title, url: `/policies/${slug}.html` }
+      ]),
       content
     }));
   });
@@ -731,10 +881,11 @@ function build404() {
   write('404.html', shell({
     page: '',
     title: `Page not found — ${site.name}`,
-    description: 'The page you are looking for does not exist.',
-    canonical: '/404.html',
+    description: 'The page you are looking for does not exist. Find websites, software, branding and marketing services from Nexora Softwares, or contact us for a quote.',
+    canonical: '',
     bodyClass: 'page-not-found',
     mainClass: 'page-404',
+    noindex: true,
     content
   }));
 }
@@ -748,10 +899,19 @@ function buildSeoFiles() {
   services.forEach((s) => pages.push(`/services/${s.slug}.html`));
   categoriesData.forEach((c) => pages.push(`/categories/${c.slug}.html`));
   POLICIES.forEach(([slug]) => pages.push(`/policies/${slug}.html`));
-  const today = '2026-12-03';
-  const urls = pages.map((p) => `  <url><loc>${site.domain}${p}</loc><lastmod>${today}</lastmod><changefreq>${p === '/' ? 'weekly' : 'monthly'}</changefreq><priority>${p === '/' ? '1.0' : p.includes('/services/') || p.includes('/categories/') ? '0.7' : '0.8'}</priority></url>`).join('\n');
+  const today = new Date().toISOString().slice(0, 10);
+  const priority = (p) => {
+    if (p === '/') return '1.0';
+    if (p === '/pricing.html') return '0.9';
+    if (['/services.html', '/categories.html', '/formats.html', '/contact.html'].includes(p)) return '0.8';
+    if (p.startsWith('/services/')) return '0.7';
+    if (p.startsWith('/categories/')) return '0.6';
+    if (p.startsWith('/policies/')) return '0.3';
+    return '0.7';
+  };
+  const urls = pages.map((p) => `  <url><loc>${site.domain}${p}</loc><lastmod>${today}</lastmod><changefreq>${p === '/' ? 'weekly' : 'monthly'}</changefreq><priority>${priority(p)}</priority></url>`).join('\n');
   write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`);
-  write('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${site.domain}/sitemap.xml\n`);
+  write('robots.txt', `User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /functions/\n\nSitemap: ${site.domain}/sitemap.xml\n`);
 }
 
 /* ------------------------------------------------------------------ */
@@ -761,6 +921,9 @@ function buildSeoFiles() {
 fs.rmSync(DIST, { recursive: true, force: true });
 fs.mkdirSync(DIST, { recursive: true });
 fs.cpSync(path.join(SRC, 'assets'), path.join(DIST, 'assets'), { recursive: true });
+fs.copyFileSync(path.join(SRC, 'assets', 'favicon.ico'), path.join(DIST, 'favicon.ico'));
+
+bundleAssets();
 
 buildHome();
 buildAbout();
@@ -802,3 +965,32 @@ if (legacyLeftovers.length) {
 } else {
   console.log('No legacy links or junk content found.');
 }
+
+/* Drop superseded original PNGs that every page now loads as optimized JPG. */
+function pruneAssets() {
+  const texts = [];
+  (function walk(d) {
+    for (const entry of fs.readdirSync(d, { withFileTypes: true })) {
+      const full = path.join(d, entry.name);
+      if (entry.isDirectory()) walk(full);
+      else if (/\.(html|css|js)$/.test(entry.name)) texts.push(fs.readFileSync(full, 'utf8'));
+    }
+  })(DIST);
+  const refs = texts.join('\n');
+  const thumbsDir = path.join(DIST, 'assets/images/category-thumbs');
+  const candidates = fs.existsSync(thumbsDir)
+    ? fs.readdirSync(thumbsDir).filter((n) => n.endsWith('.png')).map((n) => 'assets/images/category-thumbs/' + n)
+    : [];
+  candidates.push('assets/images/dashboard-preview.png', 'assets/images/dashboard-proof.png');
+  let removed = 0;
+  for (const rel of candidates) {
+    const jpg = path.join(DIST, rel.replace(/\.png$/, '.jpg'));
+    const png = path.join(DIST, rel);
+    if (!fs.existsSync(png) || !fs.existsSync(jpg)) continue;
+    if (refs.includes(rel.split('/').pop())) continue;
+    fs.unlinkSync(png);
+    removed++;
+  }
+  if (removed) console.log('Pruned', removed, 'superseded PNG images.');
+}
+pruneAssets();

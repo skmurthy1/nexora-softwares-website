@@ -112,3 +112,63 @@
 .category-detail-visual .category-tile-art{justify-content:center;align-items:center;text-align:center;gap:16px}
 .category-detail-visual .category-tile-art i{font-size:64px}
 .category-detail-visual .category-tile-art b{font-size:26px;opacity:1}
+
+/* ---------- Accessibility, service pages, payments ---------- */
+.skip-link{position:fixed;left:12px;top:-80px;z-index:3000;background:#17191d;color:#fff;padding:10px 16px;border-radius:10px;text-decoration:none;font-weight:600;transition:top .2s ease}
+.skip-link:focus{top:12px}
+.pricing-anchor{display:block;position:relative;top:-96px;visibility:hidden}
+.ticker-toggle{display:inline-flex;align-items:center;gap:6px;margin-top:14px;border:1px solid #d6e0ed;background:#fff;color:#243453;border-radius:999px;padding:6px 12px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit}
+.ticker-toggle:focus-visible{outline:2px solid #33429b;outline-offset:2px}
+.ticker-paused .testimonial-row,.ticker-paused .categories-testimonial-row,.ticker-paused .work-reference-testimonial-row{animation-play-state:paused!important}
+@media (prefers-reduced-motion: reduce){
+  .testimonial-row,.categories-testimonial-row,.work-reference-testimonial-row{animation:none!important}
+  .ticker-toggle{display:none}
+}
+.whatsapp-button{background:#0b6b3a!important;color:#fff!important}
+.form-consent label{display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:1.45;color:var(--muted);font-weight:400}
+.form-consent input{width:18px;height:18px;margin-top:1px;flex:0 0 auto;accent-color:#17191d}
+.form-consent a{color:var(--ink);text-decoration:underline}
+
+.service-detail-hero-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(280px,.6fr);gap:38px;align-items:center}
+.service-detail-hero-card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:26px;box-shadow:0 18px 44px rgba(23,25,29,.09)}
+.service-detail-hero-card small{display:block;color:var(--muted);font-size:11px;font-weight:700;letter-spacing:.12em}
+.service-detail-hero-card strong{display:block;margin:6px 0 14px;font:600 30px 'Space Grotesk',sans-serif}
+.service-detail-hero-card ul{margin:0 0 16px;padding:0;list-style:none;border-top:1px solid var(--line)}
+.service-detail-hero-card ul li{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.service-detail-hero-card ul li span{color:var(--ink);font-weight:500}
+.service-detail-hero-card ul li em{display:block;font-style:normal;font-size:12px;color:var(--muted);font-weight:400}
+.service-detail-hero-card ul li b{white-space:nowrap}
+.service-detail-hero-card .nexora-btn{width:100%;justify-content:center}
+.hero-card-note{display:flex;align-items:center;justify-content:center;gap:7px;margin-top:12px;font-size:12px;color:var(--muted)}
+.hero-card-note i{color:#2f9e7a}
+
+.payment-section{padding:8px 0 84px;background:var(--cream)}
+.payment-card{background:#fff;border:1px solid var(--line);border-radius:24px;padding:34px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(220px,.6fr);gap:34px;align-items:center;box-shadow:0 18px 44px rgba(23,25,29,.07)}
+.payment-copy h2{margin:8px 0 10px;font:600 clamp(24px,3vw,32px) 'Space Grotesk',sans-serif}
+.payment-copy p{margin:0 0 18px;color:var(--muted);line-height:1.6;max-width:640px}
+.payment-row{display:flex;justify-content:space-between;gap:18px;border-bottom:1px solid var(--line);padding:10px 0;font-size:14px}
+.payment-row span{color:var(--muted)}
+.payment-row strong{text-align:right;word-break:break-word}
+.payment-note{margin-top:16px;font-size:12px;color:var(--muted)}
+.payment-qr-wrap{text-align:center}
+.payment-qr-wrap span{display:block;margin-bottom:10px;font-size:12px;font-weight:600;color:var(--muted)}
+.payment-qr{width:220px;height:220px;padding:8px;border:1px solid var(--line);border-radius:16px;background:#fff}
+@media (max-width:991px){
+  .service-detail-hero-grid{grid-template-columns:1fr}
+  .service-detail-hero-card{max-width:520px}
+  .payment-card{grid-template-columns:1fr}
+  .payment-qr-wrap{order:-1}
+}
+
+/* WCAG AA text overrides for Bootstrap emphasis utility tokens */
+:root,
+[data-bs-theme=light] {
+  --bs-primary-text-emphasis: #0a58ca;
+  --bs-secondary-text-emphasis: #495057;
+  --bs-success-text-emphasis: #0f5132;
+  --bs-info-text-emphasis: #055160;
+  --bs-warning-text-emphasis: #664d03;
+  --bs-danger-text-emphasis: #842029;
+  --bs-light-text-emphasis: #495057;
+  --bs-dark-text-emphasis: #495057;
+}
