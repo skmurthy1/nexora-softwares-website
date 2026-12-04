@@ -1,7 +1,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-const DIST = path.resolve('dist');
+const DIST = path.resolve(process.argv[2] && !process.argv[2].startsWith('--') ? process.argv[2] : 'dist');
+if (process.argv.includes('--dry-run')) console.log('check: dry-run — read-only, nothing is written');
 const failures = [];
 const fail = (file, msg) => failures.push(`${file}: ${msg}`);
 
@@ -30,6 +31,7 @@ for (const file of pages) {
 
   const title = (/<title>([^<]*)<\/title>/i.exec(html) || [])[1] || '';
   if (!title.trim()) fail(name, 'missing <title>');
+  else if (title.length < 10) fail(name, `title ${title.length} chars (<10)`);
   else if (title.length > 65) fail(name, `title ${title.length} chars (>65)`);
 
   const desc = (/<meta name="description" content="([^"]*)"/i.exec(html) || [])[1] || '';

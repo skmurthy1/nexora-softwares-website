@@ -46,7 +46,7 @@ oracle/                  # current deployment: Docker stack on Oracle Cloud
   docker-compose.yml     # nginx + Node API + Postgres, routed by the host's Traefik
   nginx.conf             # static serving, /api and /functions proxy, branded 404
   server/                # Node lead API backed by Postgres (+ Dockerfile)
-  .env.example           # DB password and optional Resend settings
+  env.example            # DB password and optional Resend settings (copy to .env)
 vps/                     # retired Hostinger deployment (kept for reference)
 dist/                    # build output (generated, not committed)
 ```

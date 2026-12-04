@@ -15,7 +15,13 @@ if (!fs.existsSync(path.join('dist', 'index.html'))) {
 
 const sshOpts = ['-i', KEY, '-o', `UserKnownHostsFile=${KNOWN_HOSTS}`, '-o', 'BatchMode=yes'];
 const withNginx = process.argv.includes('--nginx');
+const dryRun = process.argv.includes('--dry-run');
 const tarFile = path.join(os.tmpdir(), `nexora-dist-${Date.now()}.tgz`);
+
+if (dryRun) {
+  console.log(`deploy: dry-run — would pack dist, upload to ${HOST}:${REMOTE}, swap dist and restart web${withNginx ? ', then update nginx.conf' : ''}`);
+  process.exit(0);
+}
 
 console.log(`deploy: packing dist -> ${tarFile}`);
 execFileSync('tar', ['-czf', tarFile, '--transform', 's#^dist#dist.new#', 'dist'], { stdio: 'inherit' });
